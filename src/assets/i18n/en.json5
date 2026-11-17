@@ -5897,6 +5897,10 @@
 
   "search.filters.filter.notification_type.placeholder": "Notification",
 
+  "search.filters.filter.projectStartDate.head": "Start Date",
+
+  "search.filters.filter.projectEndDate.head": "End Date",
+
   "search.filters.filter.notifyEndorsement.head": "Notify Endorsement",
 
   "search.filters.filter.notifyEndorsement.label": "Search Notify Endorsement",

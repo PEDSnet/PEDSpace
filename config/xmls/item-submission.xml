@@ -195,11 +195,6 @@
             <processing-class>org.dspace.app.rest.submit.step.DescribeStep</processing-class>
             <type>submission-form</type>
         </step-definition>
-        <step-definition id="DocumentationFormStepTwo" mandatory="true">
-            <heading>submit.progressbar.describe.steptwo</heading>
-            <processing-class>org.dspace.app.rest.submit.step.DescribeStep</processing-class>
-            <type>submission-form</type>
-        </step-definition>
         <step-definition id="PhenotypeForm" mandatory="true">
             <heading>submit.progressbar.describe.stepone</heading>
             <processing-class>org.dspace.app.rest.submit.step.DescribeStep</processing-class>
@@ -409,7 +404,6 @@
         <submission-process name="Documentation">
             <step id="collection"/>
             <step id="DocumentationFormStepOne"/>
-            <step id="DocumentationFormStepTwo"/>
             <step id="uploadOptional"/>
             <step id="itemAccessConditions"/>
         </submission-process>

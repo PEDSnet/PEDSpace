@@ -256,7 +256,7 @@
                     <label>Date Created</label>
                     <style>col-sm-4</style>
                     <input-type>date</input-type>
-                    <hint>Please give the that the check was finalized.
+                    <hint>Please give the date the check was finalized.
                             You may leave out the day and/or month if necessary.
                         </hint>
                     <required>You must enter at least the year.</required>
@@ -280,10 +280,10 @@
                     <dc-element>contributor</dc-element>
                     <dc-qualifier>other</dc-qualifier>
                     <repeatable>false</repeatable>
-                    <label>Affliated Organization</label>
+                    <label>Affiliated Organization</label>
                     <input-type>onebox</input-type>
                     <hint>Enter "PEDSnet Data Coordinating Center.</hint>
-                    <required>This field is requuired."</required>
+                    <required>This field is required."</required>
                 </field>
             </row>
             <row>
@@ -343,7 +343,7 @@
                     <dc-qualifier>type</dc-qualifier>
                     <repeatable>true</repeatable>
                     <label>Check Type</label>
-                    <input-type value-pairs-name="DQModule">dropdown</input-type>
+                    <input-type value-pairs-name="DQModule">list</input-type>
                     <hint></hint>
                     <required>This field is required</required>
                 </field>
@@ -355,7 +355,7 @@
                     <dc-qualifier>category</dc-qualifier>
                     <repeatable>true</repeatable>
                     <label>DQ Category</label>
-                    <input-type value-pairs-name="DQCategory">dropdown</input-type>
+                    <input-type value-pairs-name="DQCategory">list</input-type>
                     <hint></hint>
                     <required>This field is required</required>
                 </field>
@@ -366,8 +366,8 @@
                     <dc-element>subject</dc-element>
                     <dc-qualifier></dc-qualifier>
                     <repeatable>true</repeatable>
-                    <label>Evaluation Parameters</label>
-                    <input-type value-pairs-name="DQEval">dropdown</input-type>
+                    <label>Assessment Parameters</label>
+                    <input-type value-pairs-name="DQEval">list</input-type>
                     <hint></hint>
                     <required>This field is required</required>
                 </field>
@@ -390,8 +390,8 @@
                     <dc-element>dqcheck</dc-element>
                     <dc-qualifier>viz</dc-qualifier>
                     <repeatable>true</repeatable>
-                    <label>Vizualization Type</label>
-                    <input-type value-pairs-name="DQViz">dropdown</input-type>
+                    <label>Visualization</label>
+                    <input-type value-pairs-name="DQViz">list</input-type>
                     <hint></hint>
                     <required>This field is required</required>
                 </field>
@@ -403,7 +403,7 @@
                     <dc-qualifier>probe</dc-qualifier>
                     <repeatable>true</repeatable>
                     <label>Probe Type</label>
-                    <input-type value-pairs-name="DQProbe">dropdown</input-type>
+                    <input-type value-pairs-name="DQProbe">list</input-type>
                     <hint></hint>
                     <required>This field is required</required>
                 </field>
@@ -415,7 +415,7 @@
                     <dc-qualifier>clinicalprobe</dc-qualifier>
                     <repeatable>true</repeatable>
                     <label>Clinical Probe Type</label>
-                    <input-type value-pairs-name="DQClinicalProbe">dropdown</input-type>
+                    <input-type value-pairs-name="DQClinicalProbe">list</input-type>
                     <hint></hint>
                     <required>This field is required</required>
                 </field>
@@ -472,7 +472,7 @@
 
         <!-- Data Quality Result Forms-->
         <form name="DQResultForm1">
-            <row>
+            <!--<row>
                 <field>
                     <dc-schema>dspace</dc-schema>
                     <dc-element>entity</dc-element>
@@ -483,7 +483,7 @@
                     <hint>This item type MUST be set to "Data Quality Result".</hint>
                     <required>You must select a type for this item. This item type MUST match the Domain Entity type!</required>
                 </field>
-            </row>
+            </row> -->
             <row>
                 <field>
                     <dc-schema>dc</dc-schema>
@@ -544,7 +544,7 @@
                     <dc-element>contributor</dc-element>
                     <dc-qualifier>other</dc-qualifier>
                     <repeatable>true</repeatable>
-                    <label>Affliated Organization(s)</label>
+                    <label>Affiliated Organization(s)</label>
                     <input-type>onebox</input-type>
                     <hint>Enter the affiliated institution of the analyst or investigator.</hint>
                     <required>An affiliation is required.</required>
@@ -624,7 +624,7 @@
                     <dc-schema>local</dc-schema>
                     <dc-element>dqcheck</dc-element>
                     <dc-qualifier>resultobs</dc-qualifier>
-                    <repeatable>Yes</repeatable>
+                    <repeatable>true</repeatable>
                     <label>Result Characteristics</label>
                     <input-type>onebox</input-type>
                     <hint>Select terms (as many as are applicable) to characterize your study-specific observations of the analysis.</hint>
@@ -718,7 +718,7 @@
                     <repeatable>false</repeatable>
                     <label>Database Version</label>
                     <input-type>onebox</input-type>
-                    <hint>Input the database version used in this concept set's creation.</hint>
+                    <hint>Input the database version used to generate these results.</hint>
                     <required></required>
                 </field>
             </row>
@@ -778,18 +778,18 @@
 
         <!-- Concept Set Form-->
         <form name="ConceptSetForm">
-            <row>
+            <!--<row>
                 <field>
                     <dc-schema>dspace</dc-schema>
                     <dc-element>entity</dc-element>
                     <dc-qualifier>type</dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Resource Type</label>
-                    <input-type value-pairs-name="EntityType">dropdown</input-type>
-                    <hint>Concept Set must be selected for this item type.</hint>
+                    <input-type value-pairs-name="EntityType">dropdown</input-type> 
+                    <hint>This item type MUST be set to "ConceptSet".</hint>
                     <required>You must select a type for this item. This item type MUST match the Domain Entity type!</required>
                 </field>
-            </row>
+            </row> -->
             <row>
                 <field>
                     <dc-schema>dc</dc-schema>
@@ -884,7 +884,7 @@
                     <dc-element>contributor</dc-element>
                     <dc-qualifier>other</dc-qualifier>
                     <repeatable>true</repeatable>
-                    <label>Affliated Organization(s)</label>
+                    <label>Affiliated Organization(s)</label>
                     <input-type>onebox</input-type>
                     <hint>Enter the name(s) of the institution(s) employing the individuals named in the Creator and Reviewer fields.</hint>
                     <required></required>
@@ -1010,8 +1010,8 @@
                     <repeatable>false</repeatable>
                     <label>Provenance</label>
                     <input-type>textarea</input-type>
-                    <hint>Input the name of the study or query for which this concept set was created and how it was used in this study. Do not use shorthand to abbreviate the study, rather, write the full title. 
-                    Note if the concept set was created for an initial study, then reused in another. Provide additional information about the specific purpose this item played in the study or studies as applicable.</hint>
+                    <hint>Input a description of the study or query for which this concept set was created and how it was used in this study. Do not use shorthand to abbreviate the study, rather, write the full title. 
+                    If the concept set was created for an initial study, then reused in another. Provide additional information about the specific purpose this item played in the study or studies as applicable.</hint>
                     <required></required>
                 </field>
             </row>
@@ -1020,7 +1020,7 @@
                     <relationship-type>isStudyOfConceptSet</relationship-type>
                     <search-configuration>study</search-configuration>
                     <repeatable>true</repeatable>
-                    <label>Provenance</label>
+                    <label>Study Variable Applications</label>
                     <hint>Select the name of the study or query for which this concept set was created.</hint>
                     <required></required>
                     <visibility>workflow</visibility>
@@ -1109,18 +1109,18 @@
 
         <!-- Study Form-->
         <form name="StudyForm">
-            <row>
+            <!--<row>
                 <field>
                     <dc-schema>dspace</dc-schema>
                     <dc-element>entity</dc-element>
                     <dc-qualifier>type</dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Resource Type</label>
-                    <input-type value-pairs-name="EntityType">dropdown</input-type>
-                    <hint>Concept Set must be selected for this item type.</hint>
+                    <input-type value-pairs-name="EntityType">dropdown</input-type> 
+                    <hint>This item type MUST be set to "Study".</hint>
                     <required>You must select a type for this item. This item type MUST match the Domain Entity type!</required>
                 </field>
-            </row>
+            </row> -->
             <row>
                 <field>
                     <dc-schema>dc</dc-schema>
@@ -1163,7 +1163,7 @@
                     <dc-element>contributor</dc-element>
                     <dc-qualifier>author</dc-qualifier>
                     <repeatable>true</repeatable>
-                    <label>Principle Investigator(s)</label>
+                    <label>Principal Investigator(s)</label>
                     <input-type>name</input-type>
                     <hint>Enter the name(s) of the PI(s) or Query Requestors (Family name, Given names).</hint>
                     <required></required>
@@ -1189,7 +1189,7 @@
                     <repeatable>true</repeatable>
                     <label>Funding Organization(s)</label>
                     <input-type value-pairs-name="Funders">dropdown</input-type>
-                    <hint>Select the name(s) of the organizations who funded or provided financial assitance to the project.</hint>
+                    <hint>Select the name(s) of the organizations who funded or provided financial assistance to the project.</hint>
                     <required></required>
                 </field>
             </row>
@@ -1395,6 +1395,7 @@
                     <input-type>onebox</input-type>
                     <hint>PEDSnet</hint>
                     <required></required>
+                    <visibility>workflow</visibility>
                 </field>
             </row>
             <row>
@@ -1407,6 +1408,7 @@
                     <input-type>onebox</input-type>
                     <hint>a CC-BY Attribution 4.0 license.</hint>
                     <required></required>
+                    <visibility>workflow</visibility>
                 </field>
             </row>
             <row>
@@ -1419,6 +1421,7 @@
                     <input-type value-pairs-name="openaire_license_types">dropdown</input-type>
                     <hint>https://creativecommons.org/licenses/by/4.0/</hint>
                     <required></required>
+                    <visibility>workflow</visibility>
                 </field>
             </row>
             <row>
@@ -1437,28 +1440,28 @@
 
         <!-- Documentation Forms-->
         <form name="DocumentationFormStepOne">
-            <row>
+            <!--<row>
                 <field>
                     <dc-schema>dspace</dc-schema>
                     <dc-element>entity</dc-element>
                     <dc-qualifier>type</dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Resource Type</label>
-                    <input-type value-pairs-name="EntityType">dropdown</input-type>
-                    <hint>Concept Set must be selected for this item type.</hint>
+                    <input-type value-pairs-name="EntityType">dropdown</input-type> 
+                    <hint>This item type MUST be set to "Documentation".</hint>
                     <required>You must select a type for this item. This item type MUST match the Domain Entity type!</required>
                 </field>
-            </row>
+            </row> -->
             <row>
                 <field>
                     <dc-schema>dc</dc-schema>
                     <dc-element>type</dc-element>
                     <dc-qualifier></dc-qualifier>
                     <repeatable>false</repeatable>
-                    <label>Database or Other Entry?</label>
+                    <label>Record Type</label>
                     <input-type value-pairs-name="common_types">dropdown</input-type>
-                    <hint>Select the most appropriate term.</hint>
-                    <required>Make a selection</required>
+                    <hint>You must choose database or other.</hint>
+                    <required>Make a selection.</required>
                 </field>
             </row>
             <row>
@@ -1494,10 +1497,49 @@
                     <label>Date Created</label>
                     <style>col-sm-4</style>
                     <input-type>date</input-type>
-                    <hint>Input the date that the item was first created (version 1). </hint>
+                    <hint>Input the date that the item was first created (version 1) or the date the database was published. </hint>
                     <required>You must enter at least the year.</required>
                 </field>
             </row>
+            <row>
+                <field>
+                    <dc-schema>dc</dc-schema>
+                    <dc-element>date</dc-element>
+                    <dc-qualifier>submitted</dc-qualifier>
+                    <repeatable>false</repeatable>
+                    <label>Submission Date</label>
+                    <type-bind>Database</type-bind>
+                    <input-type>date</input-type>
+                    <hint>Input the date that the database data was submitted.</hint>
+                    <required></required>
+                </field>
+            </row>
+            <row>
+                <field>
+                    <dc-schema>project</dc-schema>
+                    <dc-element>startDate</dc-element>
+                    <dc-qualifier></dc-qualifier>
+                    <repeatable>false</repeatable>
+                    <label>Data Collection Start Date</label>
+                    <style>col-sm-4</style>
+                    <type-bind>Database</type-bind>
+                    <input-type>date</input-type>
+                    <hint>Input the date that data collection began for this database version.</hint>
+                    <required></required>
+                </field>
+                <field>
+                    <dc-schema>project</dc-schema>
+                    <dc-element>endDate</dc-element>
+                    <dc-qualifier></dc-qualifier>
+                    <repeatable>false</repeatable>
+                    <label>Data Collection End Date</label>
+                    <style>col-sm-8</style>
+                    <type-bind>Database</type-bind>
+                    <input-type>date</input-type>
+                    <hint>Input the date that data collection concluded for this database version.</hint>
+                    <required></required>
+                </field>
+            </row>  
             <row>
                 <field>
                     <dc-schema>dc</dc-schema>
@@ -1516,7 +1558,7 @@
                     <dc-element>contributor</dc-element>
                     <dc-qualifier>other</dc-qualifier>
                     <repeatable>true</repeatable>
-                    <label>Affliated Organization(s)</label>
+                    <label>Affiliated Organization(s)</label>
                     <input-type>onebox</input-type>
                     <hint>Enter the name(s) of the institutions employing any of the individuals listed as creators.</hint>
                     <required></required>
@@ -1577,12 +1619,6 @@
                     <repeatable>true</repeatable>
                     <label>Related Studies</label>
                     <hint>Select any studies related to the item or which utilized data from this database.</hint>
-                    <linked-metadata-field>
-                        <dc-schema>dc</dc-schema>
-                        <dc-element>relation</dc-element>
-                        <dc-qualifier>ispartof</dc-qualifier>
-                        <input-type>onebox</input-type>
-                    </linked-metadata-field>
                     <required></required>
                 </relation-field>
             </row> 
@@ -1593,15 +1629,53 @@
                     <repeatable>true</repeatable>
                     <label>Related Resources</label>
                     <hint>Select any related resources in the collection.</hint>
-                    <linked-metadata-field>
-                        <dc-schema>dc</dc-schema>
-                        <dc-element>relation</dc-element>
-                        <dc-qualifier>isbasedon</dc-qualifier>
-                        <input-type>onebox</input-type>
-                    </linked-metadata-field>
                     <required></required>
                 </relation-field>
             </row> 
+            <row>
+                <relation-field>
+                    <relationship-type>isOrgUnitOfDocumentation</relationship-type>
+                    <search-configuration>orgunit</search-configuration>
+                    <repeatable>true</repeatable>
+                    <label>Contributing Institutions</label>
+                    <type-bind>Database</type-bind>
+                    <hint>Select all institutions whose data is present in the database.</hint>
+                    <required>At least one institution must be selected.</required>
+                </relation-field>
+            </row>  
+            <row>
+                <relation-field>
+                    <relationship-type>isConceptSetOfDocumentation</relationship-type>
+                    <search-configuration>conceptset</search-configuration>
+                    <repeatable>true</repeatable>
+                    <label>Related Concept Sets</label>
+                    <type-bind>Database</type-bind>
+                    <hint>Select all concept sets developed using this database.</hint>
+                    <required></required>
+                </relation-field>
+            </row>  
+            <row>
+                <relation-field>
+                    <relationship-type>isPhenotypeOfDocumentation</relationship-type>
+                    <search-configuration>phenotype</search-configuration>
+                    <repeatable>true</repeatable>
+                    <label>Related Phenotypes</label>
+                    <type-bind>Database</type-bind>
+                    <hint>Select all phenotypes developed using this database.</hint>
+                    <required></required>
+                </relation-field>
+            </row> 
+            <row>
+                <relation-field>
+                    <relationship-type>isDQResultOfDocumentation</relationship-type>
+                    <search-configuration>dqresult</search-configuration>
+                    <repeatable>true</repeatable>
+                    <label>Related Network DQ Results</label>
+                    <type-bind>Database</type-bind>
+                    <hint>Select all results produced by Network DQ analyses run on this database.</hint>
+                    <required></required>
+                </relation-field>
+            </row>   
             <row>
                 <field>
                     <dc-schema>dc</dc-schema>
@@ -1612,6 +1686,7 @@
                     <input-type>onebox</input-type>
                     <hint>Enter the name of the record publisher: PEDSnet.</hint>
                     <required></required>
+                    <visibility>workflow</visibility>
                 </field>
             </row>
             <row>
@@ -1624,6 +1699,7 @@
                     <input-type>onebox</input-type>
                     <hint>a CC-BY Attribution 4.0 license.</hint>
                     <required></required>
+                    <visibility>workflow</visibility>
                 </field>
             </row>
             <row>
@@ -1634,148 +1710,27 @@
                     <repeatable>false</repeatable>
                     <label>Rights License</label>
                     <input-type value-pairs-name="openaire_license_types">dropdown</input-type>
-                    <hint></hint>
                     <required></required>
+                    <visibility>workflow</visibility>
                 </field>
             </row>
         </form>
-        <form name="DocumentationFormStepTwo">
-            <row>
-                <field>
-                    <dc-schema>dc</dc-schema>
-                    <dc-element>provenance</dc-element>
-                    <dc-qualifier></dc-qualifier>
-                    <repeatable>false</repeatable>
-                    <label>Provenance</label>
-                    <type-bind>Other</type-bind>
-                    <input-type>textarea</input-type>
-                    <hint>Enter provenance information associated with the item.</hint>
-                    <required></required>
-                </field>
-            </row>  
-            <row>
-                <relation-field>
-                    <relationship-type>isOrgUnitOfDocumentation</relationship-type>
-                    <search-configuration>orgunit</search-configuration>
-                    <repeatable>true</repeatable>
-                    <label>Contributing Institutions</label>
-                    <type-bind>Database</type-bind>
-                    <hint>Select all institutions whose data is present in the database.</hint>
-                    <linked-metadata-field>
-                        <dc-schema>dc</dc-schema>
-                        <dc-element>contributor</dc-element>
-                        <dc-qualifier>other</dc-qualifier>
-                        <input-type>onebox</input-type>
-                    </linked-metadata-field>
-                    <required>At least one institution must be selected.</required>
-                </relation-field>
-            </row>
-            <row>
-                <field>
-                    <dc-schema>dc</dc-schema>
-                    <dc-element>date</dc-element>
-                    <dc-qualifier>submitted</dc-qualifier>
-                    <repeatable>false</repeatable>
-                    <label>Submission Date</label>
-                    <type-bind>Database</type-bind>
-                    <input-type>date</input-type>
-                    <hint>Input the date that the database data was submitted.</hint>
-                    <required></required>
-                </field>
-            </row>
-            <row>
-                <field>
-                    <dc-schema>project</dc-schema>
-                    <dc-element>startDate</dc-element>
-                    <dc-qualifier></dc-qualifier>
-                    <repeatable>false</repeatable>
-                    <label>Data Collection Start Date</label>
-                    <style>col-sm-4</style>
-                    <type-bind>Database</type-bind>
-                    <input-type>date</input-type>
-                    <hint>Input the date that data collection began for this database version.</hint>
-                    <required></required>
-                </field>
-                <field>
-                    <dc-schema>project</dc-schema>
-                    <dc-element>endDate</dc-element>
-                    <dc-qualifier></dc-qualifier>
-                    <repeatable>false</repeatable>
-                    <label>Data Collection End Date</label>
-                    <style>col-sm-8</style>
-                    <type-bind>Database</type-bind>
-                    <input-type>date</input-type>
-                    <hint>Input the date that data collection concluded for this database version.</hint>
-                    <required></required>
-                </field>
-            </row>    
-            <row>
-                <relation-field>
-                    <relationship-type>isConceptSetOfDocumentation</relationship-type>
-                    <search-configuration>conceptset</search-configuration>
-                    <repeatable>true</repeatable>
-                    <label>Related Concept Sets</label>
-                    <type-bind>Database</type-bind>
-                    <hint>Select all concept sets developed using this database.</hint>
-                    <linked-metadata-field>
-                        <dc-schema>dc</dc-schema>
-                        <dc-element>relation</dc-element>
-                        <dc-qualifier></dc-qualifier>
-                        <input-type>onebox</input-type>
-                    </linked-metadata-field>
-                    <required></required>
-                </relation-field>
-            </row>  
-            <row>
-                <relation-field>
-                    <relationship-type>isPhenotypeOfDocumentation</relationship-type>
-                    <search-configuration>phenotype</search-configuration>
-                    <repeatable>true</repeatable>
-                    <label>Related Phenotypes</label>
-                    <type-bind>Database</type-bind>
-                    <hint>Select all phenotypes developed using this database.</hint>
-                    <linked-metadata-field>
-                        <dc-schema>dc</dc-schema>
-                        <dc-element>relation</dc-element>
-                        <dc-qualifier></dc-qualifier>
-                        <input-type>onebox</input-type>
-                    </linked-metadata-field>
-                    <required></required>
-                </relation-field>
-            </row> 
-            <row>
-                <relation-field>
-                    <relationship-type>isDQResultOfDocumentation</relationship-type>
-                    <search-configuration>dqresult</search-configuration>
-                    <repeatable>true</repeatable>
-                    <label>Related Network DQ Checks</label>
-                    <type-bind>Database</type-bind>
-                    <hint>Select all Results from DQ Analysis run on this database.</hint>
-                    <linked-metadata-field>
-                        <dc-schema>dc</dc-schema>
-                        <dc-element>relation</dc-element>
-                        <dc-qualifier>requires</dc-qualifier>
-                        <input-type>onebox</input-type>
-                    </linked-metadata-field>
-                    <required></required>
-                </relation-field>
-            </row>    
-        </form>
+
 
         <!-- Reusable Code Form -->
         <form name="CodeForm">
-            <row>
+            <!--<row>
                 <field>
                     <dc-schema>dspace</dc-schema>
                     <dc-element>entity</dc-element>
                     <dc-qualifier>type</dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Resource Type</label>
-                    <input-type value-pairs-name="EntityType">dropdown</input-type>
-                    <hint>Concept Set must be selected for this item type.</hint>
+                    <input-type value-pairs-name="EntityType">dropdown</input-type> 
+                    <hint>This item type MUST be set to "Code".</hint>
                     <required>You must select a type for this item. This item type MUST match the Domain Entity type!</required>
                 </field>
-            </row>
+            </row> -->
             <row>
                 <field>
                     <dc-schema>dc</dc-schema>
@@ -1830,7 +1785,7 @@
                     <dc-element>contributor</dc-element>
                     <dc-qualifier>other</dc-qualifier>
                     <repeatable>true</repeatable>
-                    <label>Affliated Organization(s)</label>
+                    <label>Affiliated Organization(s)</label>
                     <input-type>onebox</input-type>
                     <hint>Enter the name(s) of the institutions employing any of the individuals listed as creators.</hint>
                     <required></required>
@@ -1996,6 +1951,7 @@
                     <input-type>onebox</input-type>
                     <hint>Enter the name of the record publisher: PEDSnet.</hint>
                     <required></required>
+                    <visibility>workflow</visibility>
                 </field>
             </row>
             <row>
@@ -2008,6 +1964,7 @@
                     <input-type>onebox</input-type>
                     <hint>a CC-BY Attribution 4.0 license.</hint>
                     <required></required>
+                    <visibility>workflow</visibility>
                 </field>
             </row>
             <row>
@@ -2020,36 +1977,25 @@
                     <input-type value-pairs-name="openaire_license_types">dropdown</input-type>
                     <hint></hint>
                     <required></required>
+                    <visibility>workflow</visibility>
                 </field>
             </row>
         </form>
 
         <!-- Phenotype Form-->
         <form name="PhenotypeForm">
-            <row>
+            <!--<row>
                 <field>
                     <dc-schema>dspace</dc-schema>
                     <dc-element>entity</dc-element>
                     <dc-qualifier>type</dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Resource Type</label>
-                    <input-type value-pairs-name="EntityType">dropdown</input-type>
-                    <hint>Concept Set must be selected for this item type.</hint>
+                    <input-type value-pairs-name="EntityType">dropdown</input-type> 
+                    <hint>This item type MUST be set to "Phenotype".</hint>
                     <required>You must select a type for this item. This item type MUST match the Domain Entity type!</required>
                 </field>
-            </row>
-            <row>
-                <field>
-                    <dc-schema>dspace</dc-schema>
-                    <dc-element>entity</dc-element>
-                    <dc-qualifier>type</dc-qualifier>
-                    <repeatable>false</repeatable>
-                    <label>Resource Type</label>
-                    <input-type value-pairs-name="EntityType">dropdown</input-type>
-                    <hint>Computable Phenotype must be selected for this item type.</hint>
-                    <required>You must select a type for this item. This item type MUST match the Domain Entity type!</required>
-                </field>
-            </row>
+            </row> -->
             <row>
                 <field>
                     <dc-schema>dc</dc-schema>
@@ -2107,7 +2053,7 @@
                     <dc-element>contributor</dc-element>
                     <dc-qualifier>other</dc-qualifier>
                     <repeatable>true</repeatable>
-                    <label>Affliated Organization(s)</label>
+                    <label>Affiliated Organization(s)</label>
                     <input-type>onebox</input-type>
                     <hint>Enter the name(s) of the institution(s) employing any individual named in the Creator field.</hint>
                     <required></required>
@@ -2168,8 +2114,8 @@
                     <relationship-type>isStudyOfPhenotype</relationship-type>
                     <search-configuration>study</search-configuration>
                     <repeatable>true</repeatable>
-                    <label>Provenance</label>
-                    <hint>Input the name of the study or query this phenotype was created for OR use the search tool to select the record that represents the study this concept set was created for.</hint>
+                    <label>Study Variable Applications</label>
+                    <hint>Select the PEDSnet project record of the originating investigation.</hint>
                     <required></required>
                     <visibility>workflow</visibility>
                 </relation-field>
@@ -2218,18 +2164,6 @@
                     <label>Validation Type</label>
                     <style>col-sm-4</style>
                     <input-type value-pairs-name="PhenoValidation">dropdown</input-type>
-                    <hint>Select the method of validation used. If other, leave blank.</hint>
-                    <required></required>
-                </field>
-                <field>
-                    <dc-schema>local</dc-schema>
-                    <dc-element>subject</dc-element>
-                    <dc-qualifier>validation</dc-qualifier>
-                    <repeatable>false</repeatable>
-                    <label>Other Validation Type</label>
-                    <style>col-sm-8</style>
-                    <input-type>onebox</input-type>
-                    <hint>Input the validation method used if not indicated in the dropdown.</hint>
                     <required></required>
                 </field>
             </row>
@@ -2277,7 +2211,7 @@
                     <repeatable>true</repeatable>
                     <label>Clinical Subjects</label>
                     <input-type>tag</input-type>
-                    <hint>Input the clinical subject terms most associated with the concept set.</hint>
+                    <hint>Input the clinical subject terms most associated with the phenotype.</hint>
                     <required></required>
                     <vocabulary>dc_subject_mesh</vocabulary>
                 </field>                
@@ -2302,7 +2236,7 @@
                     <repeatable>false</repeatable>
                     <label>Research-Readiness</label>
                     <input-type value-pairs-name="Quality">dropdown</input-type>
-                    <hint>Select the term that best describes the reusability of the Concept Set.
+                    <hint>Select the term that best describes the reusability of the Phenotype.
                     PEDSnet Definition - concept set is broadly applicable, recently-refreshed and able to be reused as-is. 
                     Requires Refresh - concept set is very broad, but requires a refresh to be up-to-date.
                     Study-Specific - concept set designed to fit a specific study purpose; it may need revision prior to reuse.
@@ -2339,18 +2273,18 @@
 
         <!-- Institution Form-->
         <form name="orgUnitStep">
-            <row>
+            <!--<row>
                 <field>
                     <dc-schema>dspace</dc-schema>
                     <dc-element>entity</dc-element>
                     <dc-qualifier>type</dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Resource Type</label>
-                    <input-type value-pairs-name="EntityType">dropdown</input-type>
-                    <hint>Concept Set must be selected for this item type.</hint>
+                    <input-type value-pairs-name="EntityType">dropdown</input-type> 
+                    <hint>This item type MUST be set to "OrgUnit".</hint>
                     <required>You must select a type for this item. This item type MUST match the Domain Entity type!</required>
                 </field>
-            </row>
+            </row> -->
             <row>
                 <field>
                     <dc-schema>organization</dc-schema>
@@ -2406,20 +2340,20 @@
                 <field>
                     <dc-schema>organization</dc-schema>
                     <dc-element>identifier</dc-element>
-                    <label>Website Link</label>
+                    <dc-qualifier>ror</dc-qualifier>
+                    <label>ROR Identifier</label>
                     <style>col-sm-4</style>
                     <input-type>onebox</input-type>
-                    <hint>Enter a link to the institution's website homepage.</hint>
-                    <required>Required field.</required>
+                    <hint>Enter the numerical identifier that represents the institution from ror.org.</hint>
                 </field>
                 <field>
                     <dc-schema>organization</dc-schema>
                     <dc-element>identifier</dc-element>
-                    <dc-qualifier>ror</dc-qualifier>
-                    <label>ROR Identifier</label>
+                    <label>Website Link</label>
                     <style>col-sm-8</style>
                     <input-type>onebox</input-type>
-                    <hint>Enter the numerical identifier that represents the institution from ror.org.</hint>
+                    <hint>Enter a link to the institution's website homepage.</hint>
+                    <required>Required field.</required>
                 </field>
             </row>
             <row>
@@ -2500,8 +2434,8 @@
                     <repeatable>true</repeatable>
                     <label>Tags</label>
                     <input-type>onebox</input-type>
-                    <hint>Select the most appropriate option.</hint>
-                    <required>Input the number of Beds, the EHR system, the Level of Trauma Care, and any other applicable terms.</required>
+                    <hint>Input the number of Beds, the EHR system, the Level of Trauma Care, and any other applicable terms..</hint>
+                    <required>A selection must be made.</required>
                     <vocabulary closed="true">dc_subject_orgunit</vocabulary>
                 </field>
             </row>
@@ -2557,7 +2491,7 @@
             <row>
                 <relation-field>
                     <relationship-type>isStudyOfOrgUnit</relationship-type>
-                    <search-configuration>documentation</search-configuration>
+                    <search-configuration>study</search-configuration>
                     <repeatable>true</repeatable>
                     <label>Related Studies</label>
                     <hint>Select the studies for which this site had affilitated employees as primary investigator or co-investigator.</hint>
@@ -2577,18 +2511,18 @@
 
         <!-- Publication Form-->
         <form name="publicationStep">
-            <row>
+            <!--<row>
                 <field>
                     <dc-schema>dspace</dc-schema>
                     <dc-element>entity</dc-element>
                     <dc-qualifier>type</dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Resource Type</label>
-                    <input-type value-pairs-name="EntityType">dropdown</input-type>
-                    <hint>Concept Set must be selected for this item type.</hint>
+                    <input-type value-pairs-name="EntityType">dropdown</input-type> 
+                    <hint>This item type MUST be set to "Publication".</hint>
                     <required>You must select a type for this item. This item type MUST match the Domain Entity type!</required>
                 </field>
-            </row>
+            </row> -->
             <row>
                 <field>
                     <dc-schema>dc</dc-schema>
@@ -2654,7 +2588,7 @@
                     <dc-element>publisher</dc-element>
                     <dc-qualifier></dc-qualifier>
                     <repeatable>false</repeatable>
-                    <label>Publisher</label>
+                    <label>Journal</label>
                     <style>col-sm-8</style>
                     <input-type>onebox</input-type>
                     <hint>Enter the full name of the Journal this article is published in, e.g. "Journal of the American Medical Informatics Association".</hint>
@@ -3927,15 +3861,15 @@
             </pair>
             <pair>
                 <displayed-value>National Eye Insitute (NEI)</displayed-value>
-                <stored-value>National Eye Insitute (NEI)</stored-value>
+                <stored-value>National Eye Institute (NEI)</stored-value>
             </pair>
             <pair>
                 <displayed-value>National Human Genome Research Institute (NHGRI)</displayed-value>
                 <stored-value>National Human Genome Research Institute (NHGRI)</stored-value>
             </pair>
             <pair>
-                <displayed-value>National, Heart, Lung, and Blood Institute (NHBLI)</displayed-value>
-                <stored-value>National, Heart, Lung, and Blood Institute (NHBLI)</stored-value>
+                <displayed-value>National Heart, Lung, and Blood Institute (NHBLI)</displayed-value>
+                <stored-value>National Heart, Lung, and Blood Institute (NHBLI)</stored-value>
             </pair>
             <pair>
                 <displayed-value>National Institute on Aging (NIA)</displayed-value>
@@ -3950,8 +3884,8 @@
                 <stored-value>National Institute Allergy and Infectious Diseases (NIAID)</stored-value>
             </pair>
             <pair>
-                <displayed-value>National Institute of Arthitis and Musculoskeletal and Skin Diseases (NIAMS)</displayed-value>
-                <stored-value>National Institute of Arthitis and Musculoskeletal and Skin Diseases (NIAMS)</stored-value>
+                <displayed-value>National Institute of Arthritis and Musculoskeletal and Skin Diseases (NIAMS)</displayed-value>
+                <stored-value>National Institute of Arthritis and Musculoskeletal and Skin Diseases (NIAMS)</stored-value>
             </pair>
             <pair>
                 <displayed-value>National Institute of Biomedical Imaging and Bioengineering (NIBIB)</displayed-value>
@@ -4026,12 +3960,12 @@
                 <stored-value>Office of Data Science Strategy (ODSS)</stored-value>
             </pair>
             <pair>
-                <displayed-value>NIH Basic Begavioral and Social Science Opportunity Network (OPPNET)</displayed-value>
-                <stored-value>NIH Basic Begavioral and Social Science Opportunity Network (OPPNET)</stored-value>
+                <displayed-value>NIH Basic Behavioral and Social Science Opportunity Network (OPPNET)</displayed-value>
+                <stored-value>NIH Basic Behavioral and Social Science Opportunity Network (OPPNET)</stored-value>
             </pair>
             <pair>
-                <displayed-value>Division of Program Coodination, Planning and Strategic Initiatives, Office of Research Infrastructure Programs (ORIP)</displayed-value>
-                <stored-value>Division of Program Coodination, Planning and Strategic Initiatives, Office of Research Infrastructure Programs (ORIP)</stored-value>
+                <displayed-value>Division of Program Coordination, Planning and Strategic Initiatives, Office of Research Infrastructure Programs (ORIP)</displayed-value>
+                <stored-value>Division of Program Coordination, Planning and Strategic Initiatives, Office of Research Infrastructure Programs (ORIP)</stored-value>
             </pair>
             <pair>
                 <displayed-value>Office of Research on Women's Health (ORWH)</displayed-value>
@@ -4497,7 +4431,7 @@
             </pair>
             <pair>
                 <displayed-value>Male Patient Population (Assigned at Birth)</displayed-value>
-                <stored-value>Patient Population (Assigned at Birth)</stored-value>
+                <stored-value>Male Patient Population (Assigned at Birth)</stored-value>
             </pair>
             <pair>
                 <displayed-value>Female Patient Population (Assigned at Birth)</displayed-value>
@@ -4838,7 +4772,7 @@
                 <stored-value>Drug Data</stored-value>
             </pair>
             <pair>
-                <displayed-value>Immunizations Data</displayed-value>
+                <displayed-value>Immunization Data</displayed-value>
                 <stored-value>Immunization Data</stored-value>
             </pair>
             <pair>
@@ -5107,7 +5041,7 @@
             </pair>
             <pair>
                 <displayed-value>Natural Language Processing</displayed-value>
-                <stored-value>Natural Laguange Processing</stored-value>
+                <stored-value>Natural Languange Processing</stored-value>
             </pair>
             <pair>
                 <displayed-value>Large Language Models</displayed-value>
@@ -5172,11 +5106,11 @@
         </value-pairs>
         <value-pairs value-pairs-name="common_types" dc-term="type">
             <pair>
-                <displayed-value>Database</displayed-value>
+                <displayed-value>I'm creating a database record.</displayed-value>
                 <stored-value>Database</stored-value>
             </pair>
             <pair>
-                <displayed-value>Other</displayed-value>
+                <displayed-value>I'm depositing other documentation.</displayed-value>
                 <stored-value>Other</stored-value>
             </pair>
         </value-pairs>
@@ -5258,7 +5192,7 @@
         </value-pairs>
         <value-pairs value-pairs-name="Countries" dc-term="org_locality">
             <pair>
-                <displayed-value>United State of America</displayed-value>
+                <displayed-value>United States of America</displayed-value>
                 <stored-value>United States of America</stored-value>
             </pair>
         </value-pairs>
