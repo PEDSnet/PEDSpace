@@ -1,0 +1,126 @@
+:root {
+  --ped-midnight: #0D4254;
+  --ped-cambridge: #8BBBB2;
+  --ped-deepsea: #004B87;
+  --ped-plum: #83225b;
+  --ped-mint: #D8EDDF;
+  --ped-text: #333739;
+  --ped-border: #d5dde0;
+  --ped-error: #b3261e;
+}
+
+// Central column
+ds-submission-form {
+  display: block;
+  max-width: 880px;
+  margin: 1.5rem auto 3rem;
+  padding: 0 1rem;
+  color: var(--ped-text);
+}
+
+// Section panels (the collapsible cards)
+ds-submission-form .card {
+  border: 1px solid var(--ped-border);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(13, 66, 84, 0.06);
+}
+
+ds-submission-form .card-header {
+  background: #f8faf9;
+  border-bottom: 1px solid var(--ped-border);
+  padding: 0;
+
+  button.btn-link, .btn-link {
+    color: var(--ped-midnight);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.9rem 1.1rem;
+  }
+}
+
+ds-submission-form .card-body { padding: 1.25rem 1.25rem 0.5rem; }
+
+// Inputs
+ds-submission-form .form-control,
+ds-submission-form .form-select {
+  border: 1px solid #b9c6ca;
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+
+  &:focus {
+    border-color: var(--ped-deepsea);
+    box-shadow: 0 0 0 3px rgba(0, 75, 135, 0.18);
+    outline: none;
+  }
+}
+
+ds-submission-form textarea.form-control { min-height: 140px; }
+
+// Field spacing and labels
+ds-submission-form .form-group { margin-bottom: 1.5rem; }
+ds-submission-form label {
+  font-weight: 600;
+  color: var(--ped-midnight);
+  margin-bottom: 0.3rem;
+}
+
+// Buttons
+ds-submission-form .btn-primary {
+  background: var(--ped-midnight);
+  border-color: var(--ped-midnight);
+  &:hover, &:focus { background: #0a3342; border-color: #0a3342; }
+}
+ds-submission-form .btn-outline-primary {
+  color: var(--ped-midnight);
+  border-color: var(--ped-midnight);
+  &:hover { background: var(--ped-midnight); color: #fff; }
+}
+
+
+ds-submission-form label.is-required::after {
+  content: 'Required';
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--ped-plum);
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+ds-submission-form .md-preview-wrap { margin-top: 0.5rem; }
+ds-submission-form .md-preview {
+  margin-top: 0.6rem;
+  padding: 1rem 1.1rem;
+  background: #fff;
+  border: 1px dashed var(--ped-cambridge);
+  border-radius: 8px;
+  max-height: 420px;
+  overflow: auto;
+}
+
+ds-submission-form .ds-hint {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #4a5a5f;
+  border-left: 3px solid var(--ped-cambridge);  padding-left: 0.6rem;
+}
+
+ds-submission-form .invalid-feedback,
+ds-submission-form .alert-danger {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ped-error);
+}
+
+ds-submission-form .form-control.is-invalid { border-color: var(--ped-error); }

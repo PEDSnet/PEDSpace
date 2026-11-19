@@ -254,7 +254,6 @@
                     <dc-qualifier>created</dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Date Created</label>
-                    <style>col-sm-4</style>
                     <input-type>date</input-type>
                     <hint>Please give the date the check was finalized.
                             You may leave out the day and/or month if necessary.
@@ -520,7 +519,6 @@
                     <dc-qualifier>created</dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Date</label>
-                    <style>col-sm-4</style>
                     <input-type>date</input-type>
                     <hint>Enter the date this check was executed.</hint>
                     <required>You must enter at least a year.</required>
@@ -1495,7 +1493,6 @@
                     <dc-qualifier>created</dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Date Created</label>
-                    <style>col-sm-4</style>
                     <input-type>date</input-type>
                     <hint>Input the date that the item was first created (version 1) or the date the database was published. </hint>
                     <required>You must enter at least the year.</required>
@@ -2526,6 +2523,31 @@
             <row>
                 <field>
                     <dc-schema>dc</dc-schema>
+                    <dc-element>identifier</dc-element>
+                    <dc-qualifier>doi</dc-qualifier>
+                    <!-- An input-type of qualdrop_value MUST be marked as repeatable -->
+                    <repeatable>false</repeatable>
+                    <label>Digital Object Identifier (DOI)</label>
+                    <input-type>onebox</input-type>
+                    <hint>Provide the DOI for the article, beginning with "10."</hint>
+                    <required></required>
+                </field>
+            </row>
+            <row>
+                <field>
+                    <dc-schema>dc</dc-schema>
+                    <dc-element>relation</dc-element>
+                    <dc-qualifier>uri</dc-qualifier>
+                    <repeatable>false</repeatable>
+                    <label>PubMed Link</label>
+                    <input-type>onebox</input-type>
+                    <hint>Provide a link to the PubMed record for the article, if applicable.</hint>
+                    <required></required>
+                </field>
+            </row>
+            <row>
+                <field>
+                    <dc-schema>dc</dc-schema>
                     <dc-element>title</dc-element>
                     <dc-qualifier></dc-qualifier>
                     <repeatable>false</repeatable>
@@ -2555,7 +2577,7 @@
                     <repeatable>true</repeatable>
                     <label>Authors</label>
                     <input-type>onebox</input-type>
-                    <hint>Enter the article authors' names (Family name, INITIALS).</hint>
+                    <hint>Enter the article authors' names (Family name, Given Name).</hint>
                     <required>You must enter at least one author for this item.</required>
                 </field>
             </row>
@@ -2578,45 +2600,20 @@
                     <dc-qualifier>created</dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Date of Publication</label>
-                    <style>col-sm-4</style>
                     <input-type>date</input-type>
                     <hint>Please give the date of journal publication. Not the date published digitally, if different.</hint>
                     <required>You must enter at least the year.</required>
                 </field>
+            </row>
+            <row>
                 <field>
                     <dc-schema>dc</dc-schema>
                     <dc-element>publisher</dc-element>
                     <dc-qualifier></dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Journal</label>
-                    <style>col-sm-8</style>
                     <input-type>onebox</input-type>
                     <hint>Enter the full name of the Journal this article is published in, e.g. "Journal of the American Medical Informatics Association".</hint>
-                    <required></required>
-                </field>
-            </row>
-            <row>
-                <field>
-                    <dc-schema>dc</dc-schema>
-                    <dc-element>identifier</dc-element>
-                    <dc-qualifier>doi</dc-qualifier>
-                    <!-- An input-type of qualdrop_value MUST be marked as repeatable -->
-                    <repeatable>false</repeatable>
-                    <label>Digital Object Identifier (DOI)</label>
-                    <input-type>onebox</input-type>
-                    <hint>Provide the DOI for the article, beginning with "10."</hint>
-                    <required></required>
-                </field>
-            </row>
-            <row>
-                <field>
-                    <dc-schema>dc</dc-schema>
-                    <dc-element>relation</dc-element>
-                    <dc-qualifier>uri</dc-qualifier>
-                    <repeatable>false</repeatable>
-                    <label>PubMed Link</label>
-                    <input-type>onebox</input-type>
-                    <hint>Provide a link to the PubMed record for the article, if applicable.</hint>
                     <required></required>
                 </field>
             </row>

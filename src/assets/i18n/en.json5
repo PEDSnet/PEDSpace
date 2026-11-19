@@ -6857,21 +6857,25 @@
   
   "submission.sections.describe.relationship-lookup.search-tab.tab-title.isOrgUnitOfDQResult": "Data Quality Result",
   
-  "submission.sections.describe.relationship-lookup.search-tab.tab-title.isStudyOfDocumentation": "Studies",
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.isStudyOfDocumentation": "Projects",
   
   "submission.sections.describe.relationship-lookup.search-tab.tab-title.isDocumentationOfDocumentation": "Resources",
 
   "submission.sections.describe.relationship-lookup.title.isPersonOfConceptSet": "Authors",
 
-  "submission.sections.describe.relationship-lookup.title.isStudyOfDocumentation": "Studies",
+  "submission.sections.describe.relationship-lookup.title.isStudyOfDocumentation": "Related PEDSnet Projects",
+
+  "submission.sections.describe.relationship-lookup.title.isStudyOfPublication": "Related PEDSnet Project",
+
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.isStudyOfPublication": "Projects",
 
   "submission.sections.describe.relationship-lookup.title.isPersonOfDocument": "Authors",
 
   "submission.sections.describe.relationship-lookup.title.isPersonOfStudy": "Authors",
   
-  "submission.sections.describe.relationship-lookup.title.isStudyOfDQResult": "Studies",
+  "submission.sections.describe.relationship-lookup.title.isStudyOfDQResult": "Related PEDSnet Projects",
   
-  "submission.sections.describe.relationship-lookup.search-tab.tab-title.isStudyOfDQResult": "Studies",
+  "submission.sections.describe.relationship-lookup.search-tab.tab-title.isStudyOfDQResult": "Projects",
 
   "submission.sections.describe.relationship-lookup.title.isDQCheckOfDQResult": "Data Quality Checks",
   

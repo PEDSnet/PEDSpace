@@ -125,6 +125,7 @@ import {
 import { ExistingRelationListElementComponent } from './existing-relation-list-element/existing-relation-list-element.component';
 import { DYNAMIC_FORM_CONTROL_TYPE_CUSTOM_SWITCH } from './models/custom-switch/custom-switch.model';
 import { DsDynamicLookupRelationModalComponent } from './relation-lookup-modal/dynamic-lookup-relation-modal.component';
+import { MarkdownPreviewComponent } from 'src/themes/PEDSpace/app/shared/markdown-preview/markdown-preview.component';
 
 @Component({
   selector: 'ds-dynamic-form-control-container',
@@ -144,6 +145,7 @@ import { DsDynamicLookupRelationModalComponent } from './relation-lookup-modal/d
     NgTemplateOutlet,
     ExistingRelationListElementComponent,
     BtnDisabledDirective,
+    MarkdownPreviewComponent,
   ],
   standalone: true,
 })
@@ -449,6 +451,23 @@ export class DsDynamicFormControlContainerComponent extends DynamicFormControlCo
     return isNotEmpty(this.model.hint) && this.model.hint !== '&nbsp;';
   }
 
+  private markdownFields = [
+    'local.description.layabstract', 'local.description.raw', 'local.description.outcomes',
+    'local.description.analytics', 'local.description.viz', 'dc.description',
+    'dc.provenance', 'local.code.package',
+  ];
+
+  get isMarkdownField(): boolean {
+    const fields: string[] = this.model?.metadataFields ?? [this.model?.name];
+    return this.model?.type === 'TEXTAREA' &&
+      fields.some((f) => this.markdownFields.includes(f));
+  }
+
+  get previewValue(): string {
+    const v = this.control?.value ?? this.model?.value;
+    return typeof v === 'string' ? v : (v?.value ?? '');
+  }
+
   /**
    *  Initialize this.item$ based on this.model.submissionId
    */
@@ -467,3 +486,5 @@ export class DsDynamicFormControlContainerComponent extends DynamicFormControlCo
 
   }
 }
+
+

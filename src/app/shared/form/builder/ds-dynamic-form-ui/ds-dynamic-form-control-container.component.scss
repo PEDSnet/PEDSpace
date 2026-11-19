@@ -18,10 +18,10 @@
 label {
   display: inline-block;
   margin-top: 20px;
-  font-weight: bold;
+  font-weight: 600;
   font-size: 1rem;
-  color: var(--dark-font-color);
-  text-transform: uppercase;
+  color: var(--ped-midnight, var(--dark-font-color));
+  text-transform: none;
 }
 
 label.custom-control-label {
@@ -31,3 +31,5 @@ label.custom-control-label {
   margin-top: auto !important;
   text-transform: none !important;
 }
+
+
