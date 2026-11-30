@@ -619,7 +619,7 @@
         </node>
         <node id="STUDY.4" label="PEDSnet Administrative Tags">
             <isComposedBy>
-                <node id="STUDY.4A" label="PEDSnet Scholars Project"></node>
+                <node id="STUDY.4A" label="PEDSnet Scholars Program"></node>
                 <node id="STUDY.4B" label="FCC Project"/>
             </isComposedBy>
         </node>

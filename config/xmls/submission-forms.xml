@@ -1215,7 +1215,7 @@
                     <required>Please enter the study ID.</required>
                 </field>
             </row>
-            <row>
+            <!-- <row>
                 <relation-field>
                     <relationship-type>isPersonOfStudy</relationship-type>
                     <search-configuration>person</search-configuration>
@@ -1224,7 +1224,7 @@
                     <hint>Link to the Family Advisory Council member(s) who partnered with this study.</hint>
                     <required></required>
                 </relation-field>
-            </row>
+            </row> -->
             <row>
                 <field>
                     <dc-schema>dc</dc-schema>
@@ -4077,8 +4077,8 @@
                 <stored-value>Nationwide Children's Hospital</stored-value>
             </pair>
             <pair>
-                <displayed-value>Nemours Children's Health System</displayed-value>
-                <stored-value>Nemours Children's Health System</stored-value>
+                <displayed-value>Nemours Children's Health</displayed-value>
+                <stored-value>Nemours Children's Health</stored-value>
             </pair>
             <pair>
                 <displayed-value>Seattle Children's Hospital</displayed-value>
