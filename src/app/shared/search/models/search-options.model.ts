@@ -10,6 +10,12 @@ import { SearchFilter } from './search-filter.model';
 /**
  * This model class represents all parameters needed to request information about a certain search request
  */
+function escapeColons(q: string): string {
+  if (!q) { return q; }
+  // leave "quoted phrases" alone, and don't double-escape an existing \:
+  return q.replace(/("[^"]*")|(?<!\\):/g, (match, quoted) => quoted ?? '\\:');
+}
+
 export class SearchOptions {
   configuration?: string;
   view?: ViewMode = ViewMode.ListElement;
@@ -47,7 +53,7 @@ export class SearchOptions {
       args.push(this.encodedFixedFilter);
     }
     if (isNotEmpty(this.query)) {
-      args.push(`query=${encodeURIComponent(this.query)}`);
+      args.push(`query=${encodeURIComponent(escapeColons(this.query))}`);
     }
     if (isNotEmpty(this.scope)) {
       args.push(`scope=${encodeURIComponent(this.scope)}`);
