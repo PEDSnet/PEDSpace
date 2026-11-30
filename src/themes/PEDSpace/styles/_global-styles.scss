@@ -250,4 +250,22 @@ ds-object-grid ngb-pagination {
     margin-top: 2rem;
 }
 
+
+// Related entities: keep side-by-side boxes from touching
+// ds-listable-object-component-loader .row.row {
+  //margin-left: -5px;
+  //margin-right: -5px;
+//}
+
+// ds-listable-object-component-loader .row.row > [class*="col"] {
+  //padding-left: 5px;
+  //padding-right: 5px;
+//}
+
+ds-listable-object-component-loader ds-item-search-result-list-element .card,
+ds-listable-object-component-loader ds-item-search-result-list-element > div {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
 @import './submission-form';
