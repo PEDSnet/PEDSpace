@@ -10,17 +10,22 @@
     </div>
   </div>
 
-  
+  <div *ngIf="(hasMultipleVersions$ | async)" class="d-flex justify-content-end mb-2">
+    <button type="button" class="btn btn-outline-primary btn-sm browse-versions-btn"
+            (click)="versionsSection.scrollIntoView({ behavior: 'smooth', block: 'start' })">
+      <i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Browse Versions
+    </button>
+  </div>
+
   <div class="row">
     <div class="col-12 col-md-4">
-      <div class="subtitle-container" *ngIf="object?.metadata?.['local.variable.name']?.length > 0 || object?.metadata?.['dc.title.alternative']?.length > 0">
+      <!--<div class="subtitle-container" *ngIf="object?.metadata?.['local.variable.name']?.length > 0 || object?.metadata?.['dc.title.alternative']?.length > 0">
         <ds-generic-item-page-field class="subtitle" [renderAsCode]="true" [codeType]="'variable'" [item]="object" [fields]="['local.variable.name']" [label]="'item.preview.local.variable.name'">
         </ds-generic-item-page-field>
-        <!-- <span class="tooltip-container" 
+         <span class="tooltip-container" 
               title="Analysts, use this name to reference this variable in your study DAP."
-              [attr.aria-label]="'Analysts, use this name to reference this variable in your study DAP.'"> -->
-
-      </div>      
+              [attr.aria-label]="'Analysts, use this name to reference this variable in your study DAP.'"> 
+      </div>  -->
       <!-- Date Created -->
       <ds-item-page-date-field [item]="object" [fields]="['dc.date.created']" [label]="'item.preview.dc.date.issued'"
         separator=", "></ds-item-page-date-field>
@@ -145,6 +150,13 @@
         </a>
       </div>
     </div>
+  </div>
+
+  <div #versionsSection id="versions" class="siv-versions" tabindex="-1">
+    <ng-container *ngIf="hasMultipleVersions$ | async">
+      <h2 class="siv-versions-title">Browse Versions</h2>
+      <ds-item-versions [item]="object" [displayActions]="false" [displayTitle]="false"></ds-item-versions>
+    </ng-container>
   </div>
 
   <div *ngIf="!(object?.metadata['dc.relation']?.length > 0)">

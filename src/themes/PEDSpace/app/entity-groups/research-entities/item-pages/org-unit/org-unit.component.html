@@ -4,6 +4,13 @@
 <!-- <ds-generic-item-page-field class="subtitle h3" [item]="object" [fields]="['dc.title.alternative']">
 </ds-generic-item-page-field> -->
 
+  <div *ngIf="(hasMultipleVersions$ | async)" class="d-flex justify-content-end mb-2">
+    <button type="button" class="btn btn-outline-primary btn-sm browse-versions-btn"
+            (click)="versionsSection.scrollIntoView({ behavior: 'smooth', block: 'start' })">
+      <i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Browse Versions
+    </button>
+  </div>
+
 <div class="row">
   <div class="col-12 col-md-4">
     <ds-metadata-field-wrapper [hideIfNoTextContent]="false">
@@ -137,12 +144,12 @@
     </div>
 
 
-
     <a class="btn btn-outline-primary" [routerLink]="[itemPageRoute + '/full']" role="link" tabindex="0">
       {{"item.page.link.full" | translate}}
     </a>
   </div>
 </div>
+
 <div class="mt-5 w-100">
   <ds-tabbed-related-entities-search [item]="object" [relationTypes]="[
                                         {
@@ -156,4 +163,11 @@
                                           configuration: 'documentation-relationships'
                                         },]">
   </ds-tabbed-related-entities-search>
+
+  <div #versionsSection id="versions" class="siv-versions" tabindex="-1">
+    <ng-container *ngIf="hasMultipleVersions$ | async">
+      <h2 class="siv-versions-title">Browse Versions</h2>
+      <ds-item-versions [item]="object" [displayActions]="false" [displayTitle]="false"></ds-item-versions>
+    </ng-container>
+  </div>
 </div>

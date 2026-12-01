@@ -2159,7 +2159,6 @@
                     <dc-qualifier>validation</dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Validation Type</label>
-                    <style>col-sm-4</style>
                     <input-type value-pairs-name="PhenoValidation">dropdown</input-type>
                     <required></required>
                 </field>

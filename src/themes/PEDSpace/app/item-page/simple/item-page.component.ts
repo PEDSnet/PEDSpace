@@ -31,7 +31,7 @@ import { ViewTrackerComponent } from '../../../../../app/statistics/angulartics/
   // styleUrls: ['./item-page.component.scss'],
   styleUrls: ['../../../../../app/item-page/simple/item-page.component.scss'],
   // templateUrl: './item-page.component.html',
-  templateUrl: '../../../../../app/item-page/simple/item-page.component.html',
+  templateUrl: './item-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [fadeInOut],
   standalone: true,

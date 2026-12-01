@@ -150,6 +150,14 @@ body {
     margin: 0;
 }
 
+.siv-versions { scroll-margin-top: 1rem; outline: none; margin-top: 2rem; }
+.siv-versions-title { color: var(--ped-midnight, #0D4254); font-size: 1.25rem; }
+.browse-versions-btn {
+  color: var(--ped-midnight, #0D4254);
+  border-color: var(--ped-midnight, #0D4254);
+  &:hover { background: var(--ped-midnight, #0D4254); color: #fff; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 ::ng-deep .simple-view-element-header,
 ::ng-deep .item-page-field-label {
@@ -267,5 +275,196 @@ ds-listable-object-component-loader ds-item-search-result-list-element > div {
   box-sizing: border-box;
   max-width: 100%;
 }
+
+/* ==========================================================
+   PEDSpace Version History
+   Applies to Documentation, ConceptSet, Phenotype, OrgUnit
+   ========================================================== */
+
+.siv-versions {
+
+  --versions-primary: #0D4254;
+  --versions-border: #dce6e9;
+  --versions-muted: #607985;
+  --versions-background: #f5f9fa;
+
+  margin-top: 2.5rem;
+  margin-bottom: 3rem;
+  scroll-margin-top: 100px;
+
+  /* Section heading */
+  .siv-versions-title {
+    color: var(--versions-primary);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--versions-border);
+  }
+
+  /* Version table container */
+  ds-item-versions {
+    display: block;
+    background: #fff;
+    border: 1px solid var(--versions-border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    box-shadow: 0 3px 12px rgba(13, 66, 84, 0.05);
+  }
+
+  /* Table */
+  ds-item-versions table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: none;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Header */
+  ds-item-versions thead th {
+    background: var(--versions-background);
+    color: var(--versions-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.9rem 1rem;
+    border: none;
+    border-bottom: 2px solid var(--versions-border);
+  }
+
+  /* Table rows */
+  ds-item-versions tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    border: none;
+    border-bottom: 1px solid var(--versions-border);
+    background: #fff;
+    font-size: 0.95rem;
+  }
+
+  /* Remove Bootstrap striping */
+  ds-item-versions .table-striped > tbody > tr:nth-of-type(odd) > * {
+    --bs-table-accent-bg: transparent;
+    background-color: #fff;
+  }
+
+    /* Keep table rows consistent, including on hover */
+  ds-item-versions .table tbody tr > td,
+  ds-item-versions .table tbody tr:hover > td {
+    background-color: #fff;
+    --bs-table-bg: #fff;
+    --bs-table-accent-bg: transparent;
+    --bs-table-hover-bg: #fff;
+    --bs-table-striped-bg: #fff;
+    box-shadow: none;
+    transition: none;
+}
+
+  /* Version number */
+  ds-item-versions .version-row-element-version {
+    font-weight: 700;
+    color: var(--versions-primary);
+    white-space: nowrap;
+  }
+
+  /* Date */
+  ds-item-versions .version-row-element-date {
+    color: var(--versions-muted);
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  /* Summary */
+  ds-item-versions .version-row-element-summary {
+    color: #344b55;
+    line-height: 1.6;
+  }
+
+  /* Links */
+  ds-item-versions a {
+    color: var(--versions-primary);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--versions-primary);
+      outline-offset: 3px;
+    }
+  }
+
+  /* Selected-version alert */
+  /* Selected-version notification */
+  ds-item-versions ds-alert {
+    display: block;
+    margin-bottom: 1.25rem;
+
+    .alert {
+        background-color: #f2f8fa;
+        color: #0D4254;
+        border: 1px solid #dce6e9;
+        border-left: 4px solid #0D4254;
+        border-radius: 8px;
+        padding: 0.85rem 1.1rem;
+        font-size: 0.95rem;
+        font-weight: 500;
+        box-shadow: none;
+    }
+
+    .alert-info {
+        background-color: #f2f8fa;
+        color: #0D4254;
+        border-color: #dce6e9;
+        border-left-color: #0D4254;
+    }
+    }
+
+  /* Pagination */
+  ds-item-versions .pagination {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  ds-item-versions .page-link {
+    color: var(--versions-primary);
+    border-color: var(--versions-border);
+  }
+
+  ds-item-versions .page-item.active .page-link {
+    background-color: var(--versions-primary);
+    border-color: var(--versions-primary);
+    color: #fff;
+  }
+
+  /* Responsive table */
+  ds-item-versions ds-pagination {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  @media (max-width: 768px) {
+    ds-item-versions {
+      padding: 0.75rem;
+    }
+
+    ds-item-versions table {
+      min-width: 620px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ds-item-versions tbody tr:hover td {
+      transition: none;
+    }
+  }
+}
+
 
 @import './submission-form';
