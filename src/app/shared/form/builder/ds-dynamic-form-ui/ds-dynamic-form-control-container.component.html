@@ -13,9 +13,8 @@
                       'd-none': this.metadataService.isVirtual(value) && (model.hasSelectableMetadata || context?.index > 0)}">
     <div [ngClass]="getClass('grid', 'control')">
       <div>
-        <!-- I think this is for relationships? -->
         <small
-          *ngIf="hasHint && (formBuilderService.hasArrayGroupValue(model) || (!model.repeatable && (isRelationship === false || value?.value === null)) || (model.repeatable === true && context?.index === context?.context?.groups?.length - 1)) && !model.name?.includes('dc.date') && !model.name?.includes('discoverable')"
+          *ngIf="hasHint && (formBuilderService.hasArrayGroupValue(model) || (!model.repeatable && (isRelationship === false || value?.value === null)) || (model.repeatable === true && context?.index === 0)) && !model.name?.includes('dc.date') && !model.name?.includes('discoverable')"
           class="ds-hint" [innerHTML]="model.hint | translate"
           [ngClass]="getClass('element', 'hint')"></small>
 
@@ -69,7 +68,7 @@
       [submissionId]="model.submissionId" [relationshipOptions]="model.relationship">
     </ds-existing-relation-list-element>
     <small
-      *ngIf="hasHint && (model.repeatable === false || context?.index === context?.context?.groups?.length - 1)"
+      *ngIf="hasHint && (model.repeatable === true && context?.index === 0)"
       class="ds-hint" [innerHTML]="model.hint | translate" [ngClass]="getClass('element', 'hint')">
     </small>
     <div class="clearfix w-100 mb-2"></div>
