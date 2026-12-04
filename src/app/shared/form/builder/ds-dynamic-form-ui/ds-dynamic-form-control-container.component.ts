@@ -454,7 +454,6 @@ export class DsDynamicFormControlContainerComponent extends DynamicFormControlCo
   private markdownFields = [
     'local.description.layabstract', 'local.description.raw', 'local.description.outcomes',
     'local.description.analytics', 'local.description.viz', 'dc.description',
-    'dc.provenance', 'local.code.package',
   ];
 
   get isMarkdownField(): boolean {
