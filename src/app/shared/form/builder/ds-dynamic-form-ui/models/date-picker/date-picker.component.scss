@@ -2,27 +2,34 @@
   width: auto;
 }
 
+:host {
+  display: block;
+  margin-top: 1rem;
+}
+
 // Enhanced fieldset styling
 fieldset {
   border: none;
   padding: 0;
-  margin: 0;
+  margin: 1rem 0 0;
   text-align: left;
 }
 
-// Beautiful legend styling
+// Match regular field labels; typography comes from _submission-form.scss
 legend {
   display: inline-block;
-  margin-top: 0;
-  margin-bottom: 0.75rem;
-  padding: 0;
-  font-weight: 600;
-  font-size: 1.1rem;
-  color: var(--bs-primary, #0d6efd);
-  text-transform: none;
-  letter-spacing: 0.025em;
-  border: none;
+  float: none;
   width: auto;
+  margin-top: 0;
+  margin-bottom: 0.5rem;   // Bootstrap label spacing
+  padding: 0;
+  border: none;
+  font-size: 1rem;         // override Bootstrap's large legend size
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 // Container for date picker inputs

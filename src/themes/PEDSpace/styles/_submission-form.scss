@@ -60,7 +60,8 @@ ds-submission-form textarea.form-control { min-height: 140px; }
 
 // Field spacing and labels
 ds-submission-form .form-group { margin-bottom: 1.5rem; }
-ds-submission-form label {
+ds-submission-form label,
+ds-submission-form legend.ds-date-legend {
   font-weight: 600;
   color: var(--ped-midnight);
   margin-bottom: 0.3rem;
@@ -79,7 +80,8 @@ ds-submission-form .btn-outline-primary {
 }
 
 
-ds-submission-form label.is-required::after {
+ds-submission-form label.is-required::after,
+ds-submission-form legend.is-required::after {
   content: 'Required';
   display: inline-block;
   margin-left: 0.5rem;

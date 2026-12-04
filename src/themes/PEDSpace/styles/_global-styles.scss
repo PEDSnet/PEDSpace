@@ -425,6 +425,14 @@ ds-listable-object-component-loader ds-item-search-result-list-element > div {
     }
     }
 
+  legend.ds-date-legend {
+    font-size: 1rem;          // match regular field labels
+    font-weight: inherit;
+    margin-bottom: 0.5rem;    // Bootstrap's label spacing
+    width: auto;
+    float: none;
+  }  
+
   /* Pagination */
   ds-item-versions .pagination {
     margin-top: 1rem;

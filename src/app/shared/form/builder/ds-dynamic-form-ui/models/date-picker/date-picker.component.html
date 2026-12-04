@@ -1,9 +1,11 @@
 <div>
   <fieldset>
-    <legend *ngIf="!model.repeatable" [id]="'legend_' + model.id"
-      [ngClass]="[getClass('element', 'label'), getClass('grid', 'label')]">
-      {{model.placeholder}} <span *ngIf="model.required">*</span>
-    </legend>
+    <legend [id]="'legend_' + model.id"
+        class="ds-date-legend"
+        [class.is-required]="model.required"
+        [ngClass]="[getClass('element', 'label'), getClass('grid', 'label')]">
+        {{ model.placeholder }}
+      </legend>
 
     <small
       *ngIf="model.name?.includes('dc.date')"
