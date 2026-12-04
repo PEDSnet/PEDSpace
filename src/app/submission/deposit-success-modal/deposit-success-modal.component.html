@@ -1,0 +1,18 @@
+<div class="modal-header">
+  <h4 class="modal-title" id="deposit-success-title">
+    {{ 'submission.deposit-success.modal.title' | translate }}
+  </h4>
+</div>
+<div class="modal-body">
+  <p class="mb-0">{{ 'submission.deposit-success.modal.body' | translate }}</p>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-outline-primary" (click)="choose('another')">
+    <i class="fas fa-plus" aria-hidden="true"></i>
+    {{ 'submission.deposit-success.modal.another' | translate }}
+  </button>
+  <button type="button" class="btn btn-outline-primary" ngbAutofocus (click)="choose('finished')">
+    <i class="fas fa-check" aria-hidden="true"></i>
+    {{ 'submission.deposit-success.modal.finished' | translate }}
+  </button>
+</div>

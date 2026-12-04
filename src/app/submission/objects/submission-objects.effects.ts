@@ -1,5 +1,10 @@
 import { Injectable } from '@angular/core';
 import {
+  NavigationEnd,
+  Router,
+} from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import {
   Actions,
   createEffect,
   ofType,
@@ -38,6 +43,7 @@ import { WorkspaceitemSectionsObject } from '../../core/submission/models/worksp
 import { SubmissionJsonPatchOperationsService } from '../../core/submission/submission-json-patch-operations.service';
 import { SubmissionObjectDataService } from '../../core/submission/submission-object-data.service';
 import { WorkspaceitemDataService } from '../../core/submission/workspaceitem-data.service';
+import { ThemedCreateItemParentSelectorComponent } from '../../shared/dso-selector/modal-wrappers/create-item-parent-selector/themed-create-item-parent-selector.component';
 import {
   isEmpty,
   isNotEmpty,
@@ -46,6 +52,10 @@ import {
 import { FormState } from '../../shared/form/form.reducer';
 import { NotificationsService } from '../../shared/notifications/notifications.service';
 import { followLink } from '../../shared/utils/follow-link-config.model';
+import {
+  DepositSuccessChoice,
+  DepositSuccessModalComponent,
+} from '../deposit-success-modal/deposit-success-modal.component';
 import { SectionsService } from '../sections/sections.service';
 import { SectionsType } from '../sections/sections-type';
 import { SubmissionState } from '../submission.reducers';
@@ -158,10 +168,10 @@ export class SubmissionObjectEffects {
   saveSubmission$ = createEffect(() => this.actions$.pipe(
     ofType(SubmissionObjectActionTypes.SAVE_SUBMISSION_FORM),
     switchMap((action: SaveSubmissionFormAction) => {
-      return this.operationsService.jsonPatchByResourceType(
+      return (this.operationsService.jsonPatchByResourceType(
         this.submissionService.getSubmissionObjectLinkName(),
         action.payload.submissionId,
-        'sections').pipe(
+        'sections') as Observable<SubmissionObject[]>).pipe(
         map((response: SubmissionObject[]) => new SaveSubmissionFormSuccessAction(action.payload.submissionId, response, action.payload.isManual, action.payload.isManual)),
         catchError(() => observableOf(new SaveSubmissionFormErrorAction(action.payload.submissionId))));
     })));
@@ -172,10 +182,10 @@ export class SubmissionObjectEffects {
   saveForLaterSubmission$ = createEffect(() => this.actions$.pipe(
     ofType(SubmissionObjectActionTypes.SAVE_FOR_LATER_SUBMISSION_FORM),
     switchMap((action: SaveForLaterSubmissionFormAction) => {
-      return this.operationsService.jsonPatchByResourceType(
+      return (this.operationsService.jsonPatchByResourceType(
         this.submissionService.getSubmissionObjectLinkName(),
         action.payload.submissionId,
-        'sections').pipe(
+        'sections') as Observable<SubmissionObject[]>).pipe(
         map((response: SubmissionObject[]) => new SaveForLaterSubmissionFormSuccessAction(action.payload.submissionId, response)),
         catchError(() => observableOf(new SaveSubmissionFormErrorAction(action.payload.submissionId))));
     })));
@@ -212,11 +222,11 @@ export class SubmissionObjectEffects {
   saveSection$ = createEffect(() => this.actions$.pipe(
     ofType(SubmissionObjectActionTypes.SAVE_SUBMISSION_SECTION_FORM),
     switchMap((action: SaveSubmissionSectionFormAction) => {
-      return this.operationsService.jsonPatchByResourceID(
+      return (this.operationsService.jsonPatchByResourceID(
         this.submissionService.getSubmissionObjectLinkName(),
         action.payload.submissionId,
         'sections',
-        action.payload.sectionId).pipe(
+        action.payload.sectionId) as Observable<SubmissionObject[]>).pipe(
         map((response: SubmissionObject[]) => new SaveSubmissionSectionFormSuccessAction(action.payload.submissionId, response)),
         catchError(() => observableOf(new SaveSubmissionSectionFormErrorAction(action.payload.submissionId))));
     })));
@@ -286,13 +296,37 @@ export class SubmissionObjectEffects {
     tap(() => this.submissionService.redirectToMyDSpace())), { dispatch: false });
 
   /**
-   * Show a notification on success and redirect to MyDSpace page
+   * PEDSpace customization:
+   * Show a "Thank you for your deposit" modal. Both choices redirect to MyDSpace;
+   * "Deposit Another Item" then opens the domain (collection) selector.
    */
   depositSubmissionSuccess$ = createEffect(() => this.actions$.pipe(
     ofType(SubmissionObjectActionTypes.DEPOSIT_SUBMISSION_SUCCESS),
-    tap(() => this.notificationsService.success(null, this.translate.get('submission.sections.general.deposit_success_notice'))),
-    tap((action: DepositSubmissionSuccessAction) => this.workspaceItemDataService.invalidateById(action.payload.submissionId)),
-    tap(() => this.submissionService.redirectToMyDSpace())), { dispatch: false });
+    tap(() => {
+      const modalRef = this.modalService.open(DepositSuccessModalComponent, {
+        backdrop: 'static', // must pick a button; clicking outside won't close it
+        keyboard: false, // Esc won't close it
+        centered: true,
+        ariaLabelledBy: 'deposit-success-title',
+      });
+
+      modalRef.result.then((choice: DepositSuccessChoice) => {
+        if (choice === 'another') {
+          // Wait until the user is on MyDSpace, then open the domain selector
+          this.router.events.pipe(
+            filter((e) => e instanceof NavigationEnd),
+            take(1),
+          ).subscribe(() => {
+            this.modalService.open(ThemedCreateItemParentSelectorComponent, { size: 'lg' });
+          });
+        }
+        // Both buttons go to MyDSpace (same as the original Deposit behavior)
+        this.submissionService.redirectToMyDSpace();
+      }, () => {
+        // Modal dismissed unexpectedly: fall back to the original behavior
+        this.submissionService.redirectToMyDSpace();
+      });
+    })), { dispatch: false });
 
   /**
    * Show a notification on error
@@ -319,7 +353,7 @@ export class SubmissionObjectEffects {
     ofType(SubmissionObjectActionTypes.UPDATE_SECTION_DATA),
     switchMap((action: UpdateSectionDataAction) => {
       return this.sectionService.getSectionState(action.payload.submissionId, action.payload.sectionId, SectionsType.Upload)
-        .pipe(map((section: SubmissionSectionObject) => [action, section]), take(1));
+        .pipe(map((section: SubmissionSectionObject): [UpdateSectionDataAction, SubmissionSectionObject] => [action, section]), take(1));
     }),
     filter(([action, section]: [UpdateSectionDataAction, SubmissionSectionObject]) => section.sectionType === SectionsType.SubmissionForm),
     switchMap(([action, section]: [UpdateSectionDataAction, SubmissionSectionObject]) => {
@@ -370,6 +404,8 @@ export class SubmissionObjectEffects {
     private submissionObjectService: SubmissionObjectDataService,
     private translate: TranslateService,
     private workspaceItemDataService: WorkspaceitemDataService,
+    private modalService: NgbModal,
+    private router: Router,
   ) {
   }
 
@@ -405,8 +441,6 @@ export class SubmissionObjectEffects {
    *    The submission id
    * @param forms
    *    The forms state
-   * @param notify
-   *    A boolean that indicate if show notification or not
    * @return SubmissionObjectAction[]
    *    List of SubmissionObjectAction to dispatch
    * @param showNotifications
