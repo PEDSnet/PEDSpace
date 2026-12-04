@@ -1,11 +1,19 @@
     <div class="left-column">
-      <span *ngIf="(workspaceId$ | async) || (workflowId$ | async); then versionNumberWithoutLink else versionNumberWithLink"></span>
+
+      <span *ngIf="(workspaceId$ | async) || (workflowId$ | async);
+                  then versionNumberWithoutLink else versionNumberWithLink">
+      </span>
+
       <ng-template #versionNumberWithLink>
-        <a [routerLink]="getVersionRoute(version.id)">{{version.version}}</a>
+        <a [routerLink]="getVersionRoute(version.id)">
+          {{ displayLabel || version.summary }}
+        </a>
       </ng-template>
+
       <ng-template #versionNumberWithoutLink>
-        {{version.version}}
+        {{ displayLabel || version.summary }}
       </ng-template>
+
       <span *ngIf="version?.id === itemVersion?.id">*</span>
 
       <span *ngIf="workspaceId$ | async" class="text-light badge badge-primary ml-3">

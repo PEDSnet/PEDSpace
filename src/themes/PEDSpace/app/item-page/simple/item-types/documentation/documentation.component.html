@@ -18,7 +18,7 @@
 
     <!-- Left column-->
     <div class="col-12 col-md-4">
-      <div *ngIf="(hasMultipleVersions$ | async)" class="d-flex justify-content-end mb-2">
+      <div *ngIf="(hasMultipleVersions$ | async)" class="justify-content-end mb-2">
         <button type="button" class="btn btn-outline-primary btn-sm browse-versions-btn"
                 (click)="versionsSection.scrollIntoView({ behavior: 'smooth', block: 'start' })">
           <i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Browse Versions

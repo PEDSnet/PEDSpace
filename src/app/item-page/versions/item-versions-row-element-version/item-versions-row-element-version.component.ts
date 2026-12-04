@@ -80,6 +80,7 @@ export class ItemVersionsRowElementVersionComponent implements OnInit {
   @Input() item: Item;
   @Input() displayActions: boolean;
   @Input() versionBeingEditedNumber: number;
+  @Input() displayLabel: string;
 
   @Output() versionsHistoryChange = new EventEmitter<Observable<VersionHistory>>();
 

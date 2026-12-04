@@ -4,12 +4,7 @@
 <!-- <ds-generic-item-page-field class="subtitle h3" [item]="object" [fields]="['dc.title.alternative']">
 </ds-generic-item-page-field> -->
 
-  <div *ngIf="(hasMultipleVersions$ | async)" class="d-flex justify-content-end mb-2">
-    <button type="button" class="btn btn-outline-primary btn-sm browse-versions-btn"
-            (click)="versionsSection.scrollIntoView({ behavior: 'smooth', block: 'start' })">
-      <i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Browse Versions
-    </button>
-  </div>
+  
 
 <div class="row">
   <div class="col-12 col-md-4">
@@ -18,6 +13,13 @@
         [alt]="'thumbnail.orgunit.alt'" [placeholder]="'thumbnail.orgunit.placeholder'">
       </ds-thumbnail>
     </ds-metadata-field-wrapper>
+    
+    <div *ngIf="(hasMultipleVersions$ | async)" class="justify-content-end mb-2">
+      <button type="button" class="btn btn-outline-primary btn-sm browse-versions-btn"
+              (click)="versionsSection.scrollIntoView({ behavior: 'smooth', block: 'start' })">
+        <i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Browse Versions
+      </button>
+    </div>
 
     <ds-generic-item-page-field [item]="object" [fields]="['dc.date.created']" [label]="'PEDSnet Member Since'">
     </ds-generic-item-page-field>

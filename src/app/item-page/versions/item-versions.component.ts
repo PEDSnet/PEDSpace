@@ -72,6 +72,7 @@ interface VersionsDTO {
 interface VersionDTO {
   version: Version;
   canEditVersion: Observable<boolean>;
+  historicalItem$: Observable<Item>;
 }
 
 @Component({
@@ -91,6 +92,9 @@ export class ItemVersionsComponent implements OnDestroy, OnInit {
    * The item to display a version history for
    */
   @Input() item: Item;
+  get entityType(): string {
+  return this.item?.firstMetadataValue('dspace.entity.type') || '';
+}
 
   /**
    * An option to display the list of versions, even when there aren't any.
@@ -321,10 +325,14 @@ export class ItemVersionsComponent implements OnDestroy, OnInit {
       getRemoteDataPayload(),
       map((versions: PaginatedList<Version>) => ({
         totalElements: versions.totalElements,
-        versionDTOs: (versions?.page ?? []).map((version: Version) => ({
-          version: version,
-          canEditVersion: this.canEditVersion$(version),
-        })),
+          versionDTOs: (versions?.page ?? []).map((version: Version) => ({
+            version: version,
+            canEditVersion: this.canEditVersion$(version),
+
+            historicalItem$: version.item.pipe(
+              getFirstSucceededRemoteDataPayload()
+            ),
+          })),
       })),
     );
   }

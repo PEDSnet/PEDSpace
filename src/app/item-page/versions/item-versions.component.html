@@ -1,90 +1,266 @@
 <div *ngIf="(versionsDTO$ | async) as versionsDTO; else noItemVersion" class="mb-2">
-  <div *ngIf="(versionRD$ | async)?.payload as itemVersion">
-    <h2 *ngIf="displayTitle" class="h4">{{"item.version.history.head" | translate}}</h2>
-    <ds-alert [type]="AlertTypeEnum.Info">
-      {{ "item.version.history.selected.alert" | translate : { version: itemVersion.version } }}
-    </ds-alert>
-    <ds-pagination *ngIf="versionsDTO.versionDTOs.length > 0"
-                   (paginationChange)="onPageChange()"
-                   [hideGear]="true"
-                   [hidePagerWhenSinglePage]="true"
-                   [paginationOptions]="options"
-                   [collectionSize]="versionsDTO.totalElements"
-                   [retainScrollPosition]="true">
-      <table class="table table-striped table-bordered align-middle my-2">
-        <thead>
-        <tr>
-          <th scope="col">{{ "item.version.history.table.version" | translate }}</th>
-          <th scope="col" *ngIf="(showSubmitter$ | async)">{{ "item.version.history.table.editor" | translate }}</th>
-          <th scope="col">{{ "item.version.history.table.date" | translate }}</th>
-          <th scope="col">{{ "item.version.history.table.summary" | translate }}</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr *ngFor="let versionDTO of versionsDTO.versionDTOs" [id]="'version-row-' + versionDTO.version.id">
-          <td class="version-row-element-version">
-            <ds-item-versions-row-element-version [hasDraftVersion]="hasDraftVersion$ | async"
-                                                  [version]="versionDTO.version"
-                                                  [item]="item" [displayActions]="displayActions"
-                                                  [itemVersion]="itemVersion"
-                                                  [versionBeingEditedNumber]="versionBeingEditedNumber"
-                                                  (versionsHistoryChange)="getAllVersions($event)"
-            ></ds-item-versions-row-element-version>
-          </td>
-          <td class="version-row-element-editor" *ngIf="(showSubmitter$ | async)">
-            {{ versionDTO.version.submitterName }}
-          </td>
-          <td class="version-row-element-date">
-            {{ versionDTO.version.created | date : 'yyyy-MM-dd HH:mm:ss' }}
-          </td>
-          <td class="version-row-element-summary">
-            <div class="float-left">
-              <ng-container
-                *ngIf="isThisBeingEdited(versionDTO.version); then editSummary else showSummary"></ng-container>
-              <ng-template #showSummary>{{ versionDTO.version.summary }}</ng-template>
-              <ng-template #editSummary>
-                <input [attr.aria-label]="'item.version.history.table.action.editSummary' | translate"
-                       [(ngModel)]="versionBeingEditedSummary" (keyup.enter)="onSummarySubmit()"
-                       class="form-control" type="text"/>
-              </ng-template>
-            </div>
 
-            <div class="float-right btn-group edit-field space-children-mr" *ngIf="displayActions && versionDTO.canEditVersion | async">
-              <ng-container *ngIf="isThisBeingEdited(versionDTO.version); else notThisBeingEdited">
-                <!--DISCARD EDIT-->
-                <button class="btn btn-sm btn-outline-warning"
-                        (click)="disableVersionEditing()"
-                        title="{{'item.version.history.table.action.discardSummary' | translate}}">
-                  <i class="fas fa-undo-alt fa-fw"></i>
-                </button>
-                <!--SAVE-->
-                <button class="btn btn-outline-success btn-sm"
-                        (click)="onSummarySubmit()"
-                        title="{{'item.version.history.table.action.saveSummary' | translate}}">
-                  <i class="fas fa-check fa-fw"></i>
-                </button>
+  <div *ngIf="(versionRD$ | async)?.payload as itemVersion">
+
+    <h2 *ngIf="displayTitle" class="h4">
+      {{ "item.version.history.head" | translate }}
+    </h2>
+
+    <ds-alert [type]="AlertTypeEnum.Info">
+      {{ "item.version.history.selected.alert" | translate : {
+        version: entityType === 'ConceptSet' || entityType === 'Phenotype'
+          ? item.firstMetadataValue('dc.date.created')
+          : itemVersion.summary
+      } }}
+    </ds-alert>
+
+    <ds-pagination
+      *ngIf="versionsDTO.versionDTOs.length > 0"
+      (paginationChange)="onPageChange()"
+      [hideGear]="true"
+      [hidePagerWhenSinglePage]="true"
+      [paginationOptions]="options"
+      [collectionSize]="versionsDTO.totalElements"
+      [retainScrollPosition]="true">
+
+      <table class="table table-striped table-bordered align-middle my-2">
+
+        <thead>
+          <tr>
+
+            <!-- VERSION COLUMN -->
+            <th scope="col">
+              {{ entityType === 'OrgUnit' ? 'Database Version' : 'Version' }}
+            </th>
+
+            <!-- DOCUMENTATION COLUMNS -->
+            <ng-container *ngIf="entityType === 'Documentation'">
+              <th scope="col">Production Date</th>
+              <th scope="col">Collection Dates</th>
+              <th scope="col">Patients</th>
+            </ng-container>
+
+            <!-- ORGUNIT COLUMNS -->
+            <ng-container *ngIf="entityType === 'OrgUnit'">
+              <th scope="col">Production Date</th>
+              <th scope="col">Patients</th>
+            </ng-container>
+
+            <!-- CONCEPTSET & PHENOTYPE COLUMNS -->
+            <ng-container *ngIf="entityType === 'ConceptSet' || entityType === 'Phenotype'">
+              <th scope="col">Developer</th>
+              <th scope="col">Review</th>
+              <th scope="col">Context</th>
+            </ng-container>
+
+            <!-- DEFAULT COLUMNS FOR OTHER ENTITIES -->
+            <ng-container *ngIf="!['Documentation', 'OrgUnit', 'ConceptSet', 'Phenotype'].includes(entityType)">
+              <th scope="col" *ngIf="showSubmitter$ | async">
+                {{ "item.version.history.table.editor" | translate }}
+              </th>
+              <th scope="col">
+                {{ "item.version.history.table.date" | translate }}
+              </th>
+              <th scope="col">
+                {{ "item.version.history.table.summary" | translate }}
+              </th>
+            </ng-container>
+
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let versionDTO of versionsDTO.versionDTOs"
+              [id]="'version-row-' + versionDTO.version.id">
+
+            <!-- VERSION COLUMN -->
+            <td class="version-row-element-version">
+
+              <ds-item-versions-row-element-version
+                [hasDraftVersion]="hasDraftVersion$ | async"
+                [version]="versionDTO.version"
+                [displayLabel]="
+                  entityType === 'ConceptSet' || entityType === 'Phenotype'
+                    ? (versionDTO.historicalItem$ | async)?.firstMetadataValue('dc.date.created')
+                    : versionDTO.version.summary
+                "
+                [item]="item"
+                [displayActions]="displayActions"
+                [itemVersion]="itemVersion"
+                [versionBeingEditedNumber]="versionBeingEditedNumber"
+                (versionsHistoryChange)="getAllVersions($event)">
+              </ds-item-versions-row-element-version>
+
+            </td>
+
+            <!-- DOCUMENTATION COLUMNS -->
+            <ng-container *ngIf="entityType === 'Documentation'">
+
+              <ng-container *ngIf="versionDTO.historicalItem$ | async as historicalItem; else loadingDocumentationMetadata">
+
+                <td>
+                  {{ historicalItem.firstMetadataValue('dc.date.created') }}
+                </td>
+
+                <td>
+                  {{ historicalItem.firstMetadataValue('project.startDate') }}
+                  -
+                  {{ historicalItem.firstMetadataValue('project.endDate') }}
+                </td>
+
+                <td>
+                  {{ historicalItem.firstMetadataValue('local.count.patients') }}
+                </td>
+
               </ng-container>
-              <ng-template #notThisBeingEdited>
-                <!--EDIT-->
-                <button class="btn btn-outline-primary btn-sm version-row-element-edit"
-                        [dsBtnDisabled]="isAnyBeingEdited()"
-                        (click)="enableVersionEditing(versionDTO.version)"
-                        title="{{'item.version.history.table.action.editSummary' | translate}}">
-                  <i class="fas fa-edit fa-fw"></i>
-                </button>
+
+              <ng-template #loadingDocumentationMetadata>
+                <td colspan="3">Loading...</td>
               </ng-template>
-            </div>
-          </td>
-        </tr>
+
+            </ng-container>
+
+            <!-- ORGUNIT COLUMNS -->
+            <ng-container *ngIf="entityType === 'OrgUnit'">
+
+              <ng-container *ngIf="versionDTO.historicalItem$ | async as historicalItem; else loadingOrgUnitMetadata">
+
+                <td>
+                  {{ historicalItem.firstMetadataValue('dc.date') }}
+                </td>
+
+                <td>
+                  {{ historicalItem.firstMetadataValue('local.count.patients') }}
+                </td>
+
+              </ng-container>
+
+              <ng-template #loadingOrgUnitMetadata>
+                <td colspan="2">Loading...</td>
+              </ng-template>
+
+            </ng-container>
+
+            <!-- CONCEPTSET & PHENOTYPE COLUMNS -->
+            <ng-container *ngIf="entityType === 'ConceptSet' || entityType === 'Phenotype'">
+
+              <ng-container *ngIf="versionDTO.historicalItem$ | async as historicalItem; else loadingConceptMetadata">
+
+                <!-- DEVELOPER -->
+                <td>
+                  {{ historicalItem.firstMetadataValue('dc.contributor.author') }}
+                </td>
+
+                <!-- REVIEW -->
+                <td>
+                  {{ historicalItem.firstMetadataValue('local.subject.EvalType') }}
+                </td>
+
+                <!-- CONTEXT -->
+                <td>
+                  {{ historicalItem.firstMetadataValue('dc.provenance') }}
+                </td>
+
+              </ng-container>
+
+              <ng-template #loadingConceptMetadata>
+                <td colspan="3">Loading...</td>
+              </ng-template>
+
+            </ng-container>
+
+            <!-- DEFAULT COLUMNS FOR OTHER ENTITIES -->
+            <ng-container *ngIf="!['Documentation', 'OrgUnit', 'ConceptSet', 'Phenotype'].includes(entityType)">
+
+              <td *ngIf="showSubmitter$ | async" class="version-row-element-editor">
+                {{ versionDTO.version.submitterName }}
+              </td>
+
+              <td class="version-row-element-date">
+                {{ versionDTO.version.created | date : 'yyyy-MM-dd HH:mm:ss' }}
+              </td>
+
+              <td class="version-row-element-summary">
+
+                <div class="float-left">
+                  <ng-container *ngIf="isThisBeingEdited(versionDTO.version); then editSummary else showSummary"></ng-container>
+
+                  <ng-template #showSummary>
+                    {{ versionDTO.version.summary }}
+                  </ng-template>
+
+                  <ng-template #editSummary>
+                    <input
+                      [attr.aria-label]="'item.version.history.table.action.editSummary' | translate"
+                      [(ngModel)]="versionBeingEditedSummary"
+                      (keyup.enter)="onSummarySubmit()"
+                      class="form-control"
+                      type="text"/>
+                  </ng-template>
+                </div>
+
+                <div class="float-right btn-group edit-field space-children-mr"
+                     *ngIf="displayActions && (versionDTO.canEditVersion | async)">
+
+                  <ng-container *ngIf="isThisBeingEdited(versionDTO.version); else notThisBeingEdited">
+
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-warning"
+                      (click)="disableVersionEditing()"
+                      [title]="'item.version.history.table.action.discardSummary' | translate">
+                      <i class="fas fa-undo-alt fa-fw"></i>
+                    </button>
+
+                    <button
+                      type="button"
+                      class="btn btn-outline-success btn-sm"
+                      (click)="onSummarySubmit()"
+                      [title]="'item.version.history.table.action.saveSummary' | translate">
+                      <i class="fas fa-check fa-fw"></i>
+                    </button>
+
+                  </ng-container>
+
+                  <ng-template #notThisBeingEdited>
+                    <button
+                      type="button"
+                      class="btn btn-outline-primary btn-sm version-row-element-edit"
+                      [dsBtnDisabled]="isAnyBeingEdited()"
+                      (click)="enableVersionEditing(versionDTO.version)"
+                      [title]="'item.version.history.table.action.editSummary' | translate">
+                      <i class="fas fa-edit fa-fw"></i>
+                    </button>
+                  </ng-template>
+
+                </div>
+
+              </td>
+
+            </ng-container>
+
+          </tr>
+
         </tbody>
+
       </table>
-      <div>*&nbsp;{{"item.version.history.selected" | translate}}</div>
+
+      <!-- SELECTED VERSION LEGEND -->
+      <div>
+        *&nbsp;{{ "item.version.history.selected" | translate }}
+      </div>
+
     </ds-pagination>
+
   </div>
+
 </div>
+
 <ng-template #noItemVersion>
-  <ds-alert *ngIf="displayWhenEmpty"
-            [content]="'item.version.history.empty'"
-            [type]="AlertTypeEnum.Info">
+  <ds-alert
+    *ngIf="displayWhenEmpty"
+    [content]="'item.version.history.empty'"
+    [type]="AlertTypeEnum.Info">
   </ds-alert>
 </ng-template>
