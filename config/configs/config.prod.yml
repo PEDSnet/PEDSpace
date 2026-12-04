@@ -173,7 +173,7 @@ notifications:
 submission:
   autosave:
     # NOTE: which metadata trigger an autosave
-    metadata: ['relation.isOrgUnitOfDQResult', 'relation.isOrgUnitOfDQResult', 'relation.isDQCheckOfDQResult', 'relation.isStudyOfDQResult', 'relation.isStudyOfDQResult']
+    metadata: ['dc.relation.uri', 'relation.isOrgUnitOfDQResult', 'relation.isOrgUnitOfDQResult', 'relation.isDQCheckOfDQResult', 'relation.isStudyOfDQResult', 'relation.isStudyOfDQResult']
     # NOTE: after how many time (milliseconds) submission is saved automatically
     # eg. timer: 5 * (1000 * 60); // 5 minutes
     timer: 5 * (1000 * 60);

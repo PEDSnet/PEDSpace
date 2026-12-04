@@ -10,6 +10,15 @@
     </div>
   </div>
 
+
+  <!--Abstract-->
+      <div class="conceptset-abstract">
+        <h4>
+          <div [innerHTML]="object.firstMetadataValue('dc.description.abstract')">
+          </div>
+        </h4>  
+      </div>
+      <br>
   
   <div class="row">
     <div class="col-12 col-md-3">
@@ -24,14 +33,17 @@
           <i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Browse Versions
         </button>
       </div>
-
+      <br>
       <!-- Date Updated -->
-      <ds-item-page-date-field [item]="object" [fields]="['dc.date.updated']" [label]="'Refreshed Date'"
+      <ds-item-page-date-field [item]="object" [fields]="['dc.date.updated']" [label]="'Last Refreshed Date'"
         separator=", "></ds-item-page-date-field>
 
       <!-- Date Created -->
-      <ds-item-page-date-field *ngIf="object?.metadata?.['dc.date.updated']?.length === 0" [item]="object" [fields]="['dc.date.created']" [label]="'item.preview.dc.date.issued'"
-        separator=", "></ds-item-page-date-field>
+      <ds-item-page-date-field *ngIf="!object?.firstMetadataValue('dc.date.updated')" [item]="object" [fields]="['dc.date.created']" [label]="'item.preview.dc.date.issued'"
+        separator=", "></ds-item-page-date-field>  
+
+      <!--Variable Status-->
+      <ds-generic-item-page-field [renderAsButton]="true" [item]="object" [fields]="['local.quality.status']" [separator]="' '" [label]="'Variable Status'"></ds-generic-item-page-field>  
       
       <!-- Date Modified 
       <ds-item-page-date-field [item]="object" [fields]="['dc.date']" [label]="'item.preview.dc.date'"
@@ -62,19 +74,7 @@
 
     <div class="col-12 col-md-9">
 
-      <!--Abstract-->
-      <div class="conceptset-abstract">
-        <h4>
-          <div [innerHTML]="object.firstMetadataValue('dc.description.abstract')">
-          </div>
-        </h4>  
-      </div>
-      <br>
-
       <!-- <ds-item-page-abstract-field [item]="object"></ds-item-page-abstract-field> -->
-
-      <!--Variable Status-->
-      <ds-generic-item-page-field [renderAsButton]="true" [item]="object" [fields]="['local.quality.status']" [separator]="' '" [label]="'Variable Status'"></ds-generic-item-page-field>
 
       <!-- <ds-metadata-representation-list class="ds-item-page-mixed-author-field" [parentItem]="object"
         [itemType]="'Person'" [metadataFields]="['dc.contributor.author', 'dc.creator']"
@@ -94,9 +94,9 @@
       <ds-item-page-funder-field [item]="object" [label]="'item.preview.dc.contributor'">
       </ds-item-page-funder-field>
 
-      <!-- Provenance-->
+      <!-- Provenance
       <ds-generic-item-page-field [item]="object" [fields]="['dc.provenance']" [label]="'collection.form.provenance'">
-      </ds-generic-item-page-field>
+      </ds-generic-item-page-field>-->
 
       <!-- Description-->
       <ds-item-page-description-field [item]="object" [label]="'item.page.description'"></ds-item-page-description-field>
@@ -106,7 +106,7 @@
         </ds-item-page-uri-field>-->
 
       <!-- Medication Class-->
-        <ds-generic-item-page-field [renderAsButton]="true" [item]="object" [fields]="['local.subject.MedTermChar']" [separator]="'<br>'"
+        <ds-generic-item-page-field [renderAsButton]="true" [item]="object" [fields]="['local.subject.MedTermChar']" [separator]="' '"
         [label]="'Medication Term Classes'"></ds-generic-item-page-field>
 
       <!--Clinical Subject Headings-->

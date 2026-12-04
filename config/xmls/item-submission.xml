@@ -239,13 +239,13 @@
              e.g. when a file is uploaded or the form is saved. The Angular UI also supports an
              autosave feature based on a timer, or the input of specific metadata such as identifiers,
              see the 'submission.autosave' settings in the 'environment.common.ts'.
-             See also 'config/spring/api/step-processing-listener.xml' for further server side configuration
-             -->
-        <!-- <step-definition id="extractionstep">
+             See also 'config/spring/api/step-processing-listener.xml' for further server side configuration -->
+
+        <step-definition id="extractionstep">
             <heading>submit.progressbar.ExtractMetadataStep</heading>
             <processing-class>org.dspace.app.rest.submit.step.ExtractMetadataStep</processing-class>
             <type>extract</type>
-        </step-definition> -->
+        </step-definition>
 
         <!-- Openaire submission steps/forms -->
         <step-definition id="openaireProjectForm" mandatory="true">
@@ -368,7 +368,6 @@
 
         <submission-process name="ConceptSet">
             <step id="collection"/>
-            <step id="identifiers"/>
             <step id="ConceptSetForm"/>
             <step id="upload"/>
             <step id="itemAccessConditions"/>
@@ -387,14 +386,12 @@
 
         <submission-process name="DQCheck">
             <step id="collection"/>
-            <step id="identifiers"/>
             <step id="DQCheckForm"/>
             <step id="upload"/>
         </submission-process>
 
         <submission-process name="DQResult">
             <step id="collection"/>
-            <step id="identifiers"/>
             <step id="DQResultForm1"/>
             <step id="DQResultForm2"/>
             <step id="DQResultForm3"/>
@@ -410,7 +407,6 @@
 
         <submission-process name="Phenotype">
             <step id="collection"/>
-            <step id="identifiers"/>
             <step id="PhenotypeForm"/>
             <step id="upload"/>
             <step id="itemAccessConditions"/>
@@ -418,6 +414,7 @@
 
         <submission-process name="Publication">
             <step id="collection"/>
+            <step id="extractionstep"/>
             <step id="publicationStep"/>
             <step id="uploadOptional"/>
         </submission-process>
