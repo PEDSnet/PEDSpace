@@ -995,7 +995,7 @@
                     <dc-qualifier></dc-qualifier>
                     <repeatable>false</repeatable>
                     <label>Provenance</label>
-                    <input-type>textarea</input-type>
+                    <input-type>onebox</input-type>
                     <hint>Input the name of the study or query that this concept set was developed for and the purpose it served.
                     </hint>
                     <required></required>
@@ -1018,9 +1018,9 @@
                     <dc-element>subject</dc-element>
                     <dc-qualifier>mesh</dc-qualifier>
                     <repeatable>true</repeatable>
-                    <label>Clinical Subject</label>
+                    <label>Clinical Subject Heading</label>
                     <input-type>tag</input-type> 
-                    <hint>Input the clinical subject terms most associated with the concept set. Reference &lt;a href="https://meshb.nlm.nih.gov/" target="_blank" rel="noopener"&gt;MeSH Subject Headings&lt;/a&gt; for accepted terms.</hint>
+                    <hint>Input the clinical subject headings most associated with the concept set. Reference &lt;a href="https://meshb.nlm.nih.gov/" target="_blank" rel="noopener"&gt;MeSH Subject Headings&lt;/a&gt; for accepted terms.</hint>
                     <required>At least one subject heading is required.</required>
                     <vocabulary>dc_subject_mesh</vocabulary>
                 </field>                
@@ -1304,7 +1304,7 @@
                     <dc-element>subject</dc-element>
                     <dc-qualifier>mesh</dc-qualifier>
                     <repeatable>true</repeatable>
-                    <label>Clinical Subjects</label>
+                    <label>Clinical Subject Heading</label>
                     <input-type>tag</input-type>
                     <hint>Apply the clinical subject(s) most associated with the study.</hint>
                     <required>At least one clinical subject heading must be applied to the study.</required>
@@ -1838,7 +1838,7 @@
                     <dc-element>subject</dc-element>
                     <dc-qualifier>mesh</dc-qualifier>
                     <repeatable>true</repeatable>
-                    <label>Clinical Subject Headings</label>
+                    <label>Clinical Subject Heading</label>
                     <input-type>tag</input-type>
                     <hint>Input any relevant clinical subject headings from the MeSH vocabulary.</hint>
                     <required></required>
@@ -1985,7 +1985,8 @@
                     <repeatable>false</repeatable>
                     <label>Title</label>
                     <input-type>onebox</input-type>
-                    <hint>Input a unique title for the phenotype record. Use title case, e.g., "Anti-Diabetic Agents, Oral."</hint>
+                    <hint>Enter a unique title for the phenotype record. Use title case, e.g., Major Depressive Disorder, Diagnosed.
+                    </hint>
                     <required>You must enter a title for this item.</required>
                 </field>
             </row>
@@ -2002,7 +2003,7 @@
                     <required>You must enter at least a year.</required>
                 </field>
             </row>
-            <row>
+            <!-- <row>
                 <field>
                     <dc-schema>dc</dc-schema>
                     <dc-element>date</dc-element>
@@ -2015,7 +2016,7 @@
                     <required>You must enter at least a year.</required>
                     <visibility>workflow</visibility>
                 </field>
-            </row>
+            </row>--> 
             <row>
                 <field>
                     <dc-schema>dc</dc-schema>
@@ -2024,7 +2025,7 @@
                     <repeatable>true</repeatable>
                     <label>Creator(s)</label>
                     <input-type>name</input-type>
-                    <hint>Enter the name(s) of the analyst(s) who developed this phenotype.</hint>
+                    <hint>Enter the name of the analyst(s) who developed this phenotype.</hint>
                     <required></required>
                 </field>
             </row>
@@ -2036,7 +2037,7 @@
                     <repeatable>true</repeatable>
                     <label>Affiliated Organization(s)</label>
                     <input-type>onebox</input-type>
-                    <hint>Enter the name(s) of the institution(s) employing any individual named in the Creator field.</hint>
+                    <hint>Enter the affiliations of the phenotype developers. Reference &lt;a href="https://ror.org" target="_blank" rel="noopener"&gt;ROR&lt;/a&gt; for organization identifiers.</hint>
                     <required></required>
                 </field>
             </row>
@@ -2057,9 +2058,9 @@
                     <dc-element>description</dc-element>
                     <dc-qualifier>abstract</dc-qualifier>
                     <repeatable>false</repeatable>
-                    <label>Brief Description</label>
+                    <label>Description</label>
                     <input-type>textarea</input-type>
-                    <hint>Enter 1-3 sentences describing the intention and characteristics of your phenotype. A full description of the algorithmic logic used should be entered in the field below.</hint>
+                    <hint>Enter a brief description of the phenotype's purpose and any of its significant characteristics.</hint>
                     <required>You must input at least one sentence.</required>
                 </field>
             </row>
@@ -2069,11 +2070,13 @@
                     <dc-element>description</dc-element>
                     <dc-qualifier></dc-qualifier>
                     <repeatable>false</repeatable>
-                    <label>Algorithm Description</label>
+                    <label>Algorithm</label>
                     <input-type>textarea</input-type>
-                    <hint>Enter a description of the phenotype algorithm. Possible topics for discussion include development approach and rationale,
-                            directions for code use or implementation, and logic defined by the algorithm to define the phenotype.
-                            Markdown and html formatting is accepted in this field.</hint>
+                    <hint>Enter a description of the phenotype algorithm. Include: 
+                        &lt;br&gt;- Development approach and rationale in a given study context;
+                        &lt;br&gt;- Directions for implementation or code execution;
+                        &lt;br&gt;- Logic defined by the algorithm to define the phenotype, including exclusion and inclusion criteria or cohort attrition.
+                        &lt;br&gt; Markdown and html formatting is accepted in this field. Select Preview to view your formatting as it will appear on the item record.</hint>
                     <required>A description is required.</required>
                 </field>
             </row>
@@ -2084,9 +2087,8 @@
                     <dc-qualifier></dc-qualifier>
                     <repeatable>true</repeatable>
                     <label>Provenance</label>
-                    <input-type>textarea</input-type>
-                    <hint>Input the name of the study this phenotype was created for, and briefly describe the role the phenotype played in the study. Do not use shorthand to abbreviate the study, rather, write the full title.
-                            If the phenotype was used in more than one study, please list and describe each usage in chronological order.</hint>
+                    <input-type>onebox</input-type>
+                    <hint>Input the name of the study or query that this phenotype was developed for and the purpose it served.</hint>
                     <required>At least the name of the study must be entered. </required>
                 </field>
             </row>
@@ -2110,7 +2112,7 @@
                     <label>Data Model</label>
                     <style>col-sm-4</style>                    
                     <input-type value-pairs-name="DataModel">dropdown</input-type>
-                    <hint>Select the data model used.</hint>
+                    <!-- <hint>Select the data model used.</hint> -->
                     <required>A selection is required.</required>
                 </field>
                 <field>
@@ -2121,7 +2123,7 @@
                     <label>Database Version</label>
                     <style>col-sm-8</style>                    
                     <input-type>onebox</input-type>
-                    <hint>Input the database version used.</hint>
+                    <!-- <hint>Input the database version used.</hint> -->
                     <required></required>
                 </field>
             </row>
@@ -2155,8 +2157,8 @@
                     <repeatable>true</repeatable>
                     <label>Algorithm Components</label>
                     <input-type value-pairs-name="Vocabs">list</input-type>
-                    <hint>Select ALL clinical vocabularies used in the phenotype.</hint>
-                    <required>At least one ontology must be selected.</required>
+                    <hint>Select all clinical vocabularies used in the phenotype.</hint>
+                    <required></required>
                 </field>
             </row>
             <row>
@@ -2189,9 +2191,9 @@
                     <dc-element>subject</dc-element>
                     <dc-qualifier>mesh</dc-qualifier>
                     <repeatable>true</repeatable>
-                    <label>Clinical Subjects</label>
+                    <label>Clinical Subject Heading</label>
                     <input-type>tag</input-type>
-                    <hint>Input the clinical subject terms most associated with the phenotype.</hint>
+                    <hint>Input the clinical subject headings most associated with the phenotype. Reference &lt;a href="https://meshb.nlm.nih.gov/" target="_blank" rel="noopener"&gt;MeSH Subject Headings&lt;/a&gt; for accepted terms.</hint>
                     <required></required>
                     <vocabulary>dc_subject_mesh</vocabulary>
                 </field>                
