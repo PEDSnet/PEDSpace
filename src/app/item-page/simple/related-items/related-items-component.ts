@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
-
+import { tap } from 'rxjs/operators';
 import {
   APP_CONFIG,
   AppConfig,
@@ -74,7 +74,10 @@ export class RelatedItemsComponent extends AbstractIncrementalListComponent<Obse
    * An i18n label to use as a title for the list (usually describes the relation)
    */
   @Input() label: string;
-
+  /**
+   * PEDSpace: Conditional display label for linked Documentation.
+   */
+  displayLabel: string;
   /**
    * The view-mode we're currently on
    * @type {ViewMode}
@@ -102,6 +105,7 @@ export class RelatedItemsComponent extends AbstractIncrementalListComponent<Obse
     } else {
       this.placeholderFontClass = 'hide-placeholder-text';
     }
+    this.displayLabel = this.label;
     super.ngOnInit();
   }
 
@@ -110,7 +114,50 @@ export class RelatedItemsComponent extends AbstractIncrementalListComponent<Obse
    * @param page  The page to fetch
    */
   getPage(page: number): Observable<RemoteData<PaginatedList<Item>>> {
-    return this.relationshipService.getRelatedItemsByLabel(this.parentItem, this.relationType, Object.assign(this.options,
-      { elementsPerPage: this.incrementBy, currentPage: page, fetchThumbnail: this.fetchThumbnail }));
+
+    return this.relationshipService.getRelatedItemsByLabel(
+      this.parentItem,
+      this.relationType,
+      Object.assign(this.options, {
+        elementsPerPage: this.incrementBy,
+        currentPage: page,
+        fetchThumbnail: this.fetchThumbnail
+      })
+    ).pipe(
+      tap((itemsRD) => {
+
+        // Only customize the Documentation relationship.
+        if (this.relationType !== 'isDocumentationOfConceptSet') {
+          return;
+        }
+
+        // Keep the original label unless the condition is satisfied.
+        this.displayLabel = this.label;
+
+        if (!itemsRD?.hasSucceeded || !itemsRD?.payload) {
+          return;
+        }
+
+        const relatedItems = itemsRD.payload.page;
+
+        // Only change the label when exactly one Documentation
+        // record is linked to the Concept Set.
+        if (
+          itemsRD.payload.totalElements === 1 &&
+          relatedItems?.length === 1
+        ) {
+
+          const documentation = relatedItems[0];
+
+          const isDatabase = documentation.metadata?.['dc.type']
+            ?.some((metadata) => metadata.value === 'Database');
+
+          if (isDatabase) {
+            this.displayLabel = 'Data Source';
+          }
+        }
+
+      })
+    );
   }
 }

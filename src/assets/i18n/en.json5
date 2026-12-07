@@ -5305,7 +5305,7 @@
 
   "relationships.isCodeOf": "Related Code",
 
-  "relationships.isDocumentationOf": "Data Source",
+  "relationships.isDocumentationOf": "Related Resource",
 
   "relationships.isDQCheckOf": "Related Data Quality Check",
   

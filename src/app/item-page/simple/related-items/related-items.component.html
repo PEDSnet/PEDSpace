@@ -1,4 +1,4 @@
-<ds-metadata-field-wrapper [label]="label" [ngClass]="placeholderFontClass">
+<ds-metadata-field-wrapper [label]="displayLabel" [ngClass]="placeholderFontClass">
   <ng-container *ngFor="let objectPage of objects; let i = index">
     <ng-container *ngVar="(objectPage | async) as itemsRD">
       <ds-listable-object-component-loader *ngFor="let item of itemsRD?.payload?.page"
@@ -8,11 +8,11 @@
       <div class="d-inline-block w-100 mt-2" *ngIf="(i + 1) === objects.length && itemsRD?.payload?.page?.length > 0">
         <div *ngIf="itemsRD?.payload?.totalPages > objects.length" class="float-left" id="view-more">
           <button class="btn btn-link btn-link-inline text-capitalize" (click)="increase()">{{'item.page.related-items.view-more' |
-            translate:{ amount: (itemsRD?.payload?.totalElements - (incrementBy * objects.length) < incrementBy) ? itemsRD?.payload?.totalElements - (incrementBy * objects.length) : incrementBy } }} {{label}}</button>
+            translate:{ amount: (itemsRD?.payload?.totalElements - (incrementBy * objects.length) < incrementBy) ? itemsRD?.payload?.totalElements - (incrementBy * objects.length) : incrementBy } }} {{displayLabel}}</button>
         </div>
         <div *ngIf="objects.length > 1" class="float-right" id="view-less">
           <button class="btn btn-link btn-link-inline text-capitalize" (click)="decrease()">{{'item.page.related-items.view-less' |
-            translate:{ amount: itemsRD?.payload?.page?.length } }} {{label}}</button>
+            translate:{ amount: itemsRD?.payload?.page?.length } }} {{displayLabel}}</button>
         </div>
       </div>
     </ng-container>
