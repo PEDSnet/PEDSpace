@@ -357,7 +357,9 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
                     </list>
                 </property>
@@ -495,9 +497,11 @@
                 <property name="sortFields">
                     <list>
                         <ref bean="sortScore" />
-                        <ref bean="sortDateAccessioned" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
+                        <ref bean="sortDateAccessioned" />
                     </list>
                 </property>
             </bean>
@@ -514,9 +518,11 @@
                 <property name="sortFields">
                     <list>
                         <ref bean="sortScore" />
-                        <ref bean="sortDateAccessioned" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
+                        <ref bean="sortDateAccessioned" />
                     </list>
                 </property>
             </bean>
@@ -873,7 +879,9 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
                     </list>
                 </property>
@@ -1054,7 +1062,9 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
                     </list>
                 </property>
@@ -1686,7 +1696,9 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
                     </list>
                 </property>
@@ -1773,7 +1785,9 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
                     </list>
                 </property>
@@ -4916,6 +4930,30 @@
         <property name="type" value="date" />
         <property name="defaultSortOrder" value="desc" />
     </bean>
+    <bean id="sortDateCreatedDESC"
+        class="org.dspace.discovery.configuration.DiscoverySortFieldConfiguration">
+        <property name="metadataField" value="dc.date.created" />
+        <property name="type" value="date" />
+        <property name="defaultSortOrder" value="desc" />
+    </bean>
+    <bean id="sortDateCreatedASC"
+        class="org.dspace.discovery.configuration.DiscoverySortFieldConfiguration">
+        <property name="metadataField" value="dc.date.created" />
+        <property name="type" value="date" />
+        <property name="defaultSortOrder" value="asc" />
+    </bean>
+    <bean id="sortDateUpdatedDESC"
+        class="org.dspace.discovery.configuration.DiscoverySortFieldConfiguration">
+        <property name="metadataField" value="dc.date.updated" />
+        <property name="type" value="date" />
+        <property name="defaultSortOrder" value="desc" />
+    </bean>
+    <bean id="sortDateUpdatedASC"
+        class="org.dspace.discovery.configuration.DiscoverySortFieldConfiguration">
+        <property name="metadataField" value="dc.date.updated" />
+        <property name="type" value="date" />
+        <property name="defaultSortOrder" value="asc" />
+    </bean>    
     <bean id="sortFamilyName"
         class="org.dspace.discovery.configuration.DiscoverySortFieldConfiguration">
         <property name="metadataField" value="person.familyName" />
@@ -5285,9 +5323,10 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
-                        <ref bean="sortLastModified" />
                     </list>
                 </property>
             </bean>
@@ -5472,9 +5511,10 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
-                        <ref bean="sortLastModified" />
                     </list>
                 </property>
             </bean>
@@ -5840,9 +5880,10 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
-                        <ref bean="sortLastModified" />
                     </list>
                 </property>
             </bean>
@@ -6006,9 +6047,10 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
-                        <ref bean="sortLastModified" />
                     </list>
                 </property>
             </bean>
@@ -6164,9 +6206,10 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
-                        <ref bean="sortLastModified" />
                     </list>
                 </property>
             </bean>
@@ -6332,9 +6375,10 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
-                        <ref bean="sortLastModified" />
                     </list>
                 </property>
             </bean>
@@ -6503,7 +6547,9 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
                     </list>
                 </property>
@@ -6587,7 +6633,9 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
                     </list>
                 </property>
@@ -6661,9 +6709,10 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
-                        <ref bean="sortLastModified" />
                     </list>
                 </property>
             </bean>
@@ -6739,7 +6788,9 @@
                     <list>
                         <ref bean="sortScore" />
                         <ref bean="sortTitle" />
-                        <ref bean="sortDateIssued" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
                         <ref bean="sortDateAccessioned" />
                     </list>
                 </property>

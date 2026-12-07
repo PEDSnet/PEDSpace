@@ -6257,15 +6257,21 @@
 
   "sorting.ASC": "Ascending",
 
-  "sorting.dc.date.accessioned.ASC": "Accessioned Date Ascending",
+  "sorting.dc.date.accessioned.ASC": "Accessioned Date Descending",
 
-  "sorting.dc.date.accessioned.DESC": "Accessioned Date Descending",
+  "sorting.dc.date.accessioned.DESC": "Recently Added",
 
   "sorting.dc.date.issued.ASC": "Date Issued Ascending",
 
   "sorting.dc.date.issued.DESC": "Date Issued Descending",
 
-  "sorting.dc.title.ASC": "Title Ascending",
+  "sorting.dc.date.created.ASC": "Oldest",
+
+  "sorting.dc.date.created.DESC": "Newest",
+
+  "sorting.dc.date.updated.DESC": "Recently Refreshed",
+
+  "sorting.dc.title.ASC": "Title A-Z",
 
   "sorting.dc.title.DESC": "Title Descending",
 
