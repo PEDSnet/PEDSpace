@@ -64,6 +64,9 @@
                     -->
                 <!-- The default entry, DO NOT REMOVE the system requires this -->
                 <entry key="default" value-ref="defaultConfiguration" />
+                <entry key="curatedStart" value-ref="curatedStartConfiguration"/>
+                <entry key="curatedPEDSnet" value-ref="curatedPEDSnetConfiguration"/>
+                <entry key="curatedAnalyst" value-ref="curatedAnalystConfiguration"/>
                 <!-- Same as the "default" configuration, but does NOT filter out older versions of
                 items -->
                 <!-- Used to display related items on single-item pages, because a relationship does
@@ -365,19 +368,15 @@
                 </property>
             </bean>
         </property>
-        <!--Any
-        default filter queries, these filter queries will be used for all
-            queries done by discovery for this configuration -->
+        <!--Any default filter queries, these filter queries will be used for all queries done by discovery for this configuration -->
         <property name="defaultFilterQueries">
             <list>
-                <!--Only
-                find items, communities and collections-->
+                <!--Only find items, communities and collections-->
                 <value>(search.resourcetype:Item AND latestVersion:true)</value>
                 <value>-withdrawn:true AND -discoverable:false</value>
             </list>
         </property>
-        <!--The
-        configuration for the recent submissions-->
+        <!--The configuration for the recent submissions-->
         <property name="recentSubmissionConfiguration">
             <bean class="org.dspace.discovery.configuration.DiscoveryRecentSubmissionsConfiguration">
                 <property name="metadataSortField" value="dc.date.accessioned" />
@@ -388,8 +387,7 @@
                 <property name="useAsHomePage" value="false" />
             </bean>
         </property>
-        <!--Default
-        result per page  -->
+        <!--Default result per page  -->
         <property name="defaultRpp" value="12" />
         <property name="hitHighlightingConfiguration">
             <bean class="org.dspace.discovery.configuration.DiscoveryHitHighlightingConfiguration">
@@ -829,6 +827,104 @@
 
         <!-- When true a "did you mean" example will be displayed, value can be true or false -->
         <property name="spellCheckEnabled" value="true" />
+    </bean>
+    <!-- Button 1: Get Started with PEDSpace -->
+    <bean id="curatedStartConfiguration" parent="defaultConfiguration" scope="prototype">
+        <property name="sidebarFacets">
+            <list>
+                <ref bean="searchFilterAuthor" />
+                <ref bean="searchFilterAffiliation" />
+                <ref bean="searchFilterCreated" />
+                <ref bean="searchFilterClinicalSubject" />
+                <ref bean="searchFilterEntityType" />
+            </list>
+        </property>
+        <property name="defaultFilterQueries">
+            <list>
+                <value>(search.resourcetype:Item AND latestVersion:true AND dc.subject:"PEDSpace Documentation")</value>
+                <value>-withdrawn:true AND -discoverable:false</value>
+            </list>
+        </property>
+        <property name="searchSortConfiguration">
+            <bean class="org.dspace.discovery.configuration.DiscoverySortConfiguration">
+                <property name="sortFields">
+                    <list>
+                        <ref bean="sortScore" />
+                        <ref bean="sortTitle" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
+                        <ref bean="sortDateAccessioned" />
+                    </list>
+                </property>
+            </bean>
+        </property>
+    </bean>
+
+    <!-- Button 2: Get to know PEDSnet -->
+    <bean id="curatedPEDSnetConfiguration" parent="defaultConfiguration" scope="prototype">
+        <property name="sidebarFacets">
+            <list>
+                <ref bean="searchFilterAuthor" />
+                <ref bean="searchFilterAffiliation" />
+                <ref bean="searchFilterCreated" />
+                <ref bean="searchFilterClinicalSubject" />
+                <ref bean="searchFilterEntityType" />
+            </list>
+        </property>
+        <property name="defaultFilterQueries">
+            <list>
+                <value>(search.resourcetype:Item AND latestVersion:true AND dc.subject:"PEDSnet Resource") OR search.resourceid:("d8438a5d-befd-4739-9553-a12ee82a7f55" OR "f23ec374-e99b-4de4-9c83-8cc9b7618dbd")</value>
+                <value>-withdrawn:true AND -discoverable:false</value>
+            </list>
+        </property>
+        <property name="searchSortConfiguration">
+            <bean class="org.dspace.discovery.configuration.DiscoverySortConfiguration">
+                <property name="sortFields">
+                    <list>
+                        <ref bean="sortScore" />
+                        <ref bean="sortTitle" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
+                        <ref bean="sortDateAccessioned" />
+                    </list>
+                </property>
+            </bean>
+        </property>
+    </bean>
+
+    <!-- Button 3: Resources for Analysts -->
+    <bean id="curatedAnalystConfiguration" parent="defaultConfiguration" scope="prototype">
+        <property name="sidebarFacets">
+            <list>
+                <ref bean="searchFilterAuthor" />
+                <ref bean="searchFilterAffiliation" />
+                <ref bean="searchFilterCreated" />
+                <ref bean="searchFilterClinicalSubject" />
+                <ref bean="searchFilterEntityType" />
+            </list>
+        </property>
+        <property name="defaultFilterQueries">
+            <list>
+                <value>(search.resourcetype:Item AND latestVersion:true AND dc.subject:"Analyst Resource") OR search.resourceid:("57fd85d3-0b50-4239-8f05-8db5e0e65a6a" OR "646ebb9d-ec74-4902-b654-e4fbcf0988f1" OR "1ebbc2c6-32a3-40fb-9ac4-0d5eee7b7518" OR "20a103f9-6690-4f17-a523-9abc168f0801")</value>
+                <value>-withdrawn:true AND -discoverable:false</value>
+            </list>
+        </property>
+        <property name="searchSortConfiguration">
+            <bean class="org.dspace.discovery.configuration.DiscoverySortConfiguration">
+                <property name="sortFields">
+                    <list>
+                        <ref bean="sortScore" />
+                        <ref bean="sortTitle" />
+                        <ref bean="sortDateCreatedDESC" />
+                        <ref bean="sortDateCreatedASC" />
+                        <ref bean="sortDateUpdatedDESC" />
+                        <ref bean="sortDateAccessioned" />
+                    </list>
+                </property>
+            </bean>
+        </property>
     </bean>
     <!--The
     configuration settings for discovery of withdrawn and indiscoverable items (admin only)-->

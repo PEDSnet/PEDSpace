@@ -1,6 +1,19 @@
 <ds-home-coar></ds-home-coar>
 <ds-home-news></ds-home-news>
 <ds-themed-breadcrumbs></ds-themed-breadcrumbs>
+<!-- <div class="container py-5">
+    <section id="introduction" class="row mb-3">
+      <div class="col-lg-10">
+        <div class="intro-section">
+          <p>
+            PEDSpace is an open-access repository application powered by PEDSnet. 
+            PEDSpace serves as a centralized knowledge base where digital assets generated for and as a result of PEDSnet projects are made 
+            readily accessible to analysts, clinicians, and collaborators.
+          </p>
+        </div>
+      </div>
+    </section>    
+</div> -->
 <ds-configuration-search-page *ngIf="showDiscoverFilters"
                               [sideBarWidth]="3"
                               [showViewModes]="false"
@@ -42,6 +55,29 @@
 
   <hr class="pink-separator">
   <ds-community-list-page></ds-community-list-page>
+
+  <hr class="pink-separator">
+  <section class="curated-banner" aria-labelledby="curated-title">
+    <h2 id="curated-title" class="curated-heading">Curated Collections</h2>
+    <div class="curated-grid">
+      <a class="curated-tile" [routerLink]="['/search']" [queryParams]="{ configuration: 'curatedStart' }">
+        <i class="fas fa-rocket curated-icon" aria-hidden="true"></i>
+        <span class="curated-label">Get Started with PEDSpace</span>
+        <span class="curated-sub">Guides and documentation for new users</span>
+      </a>
+      <a class="curated-tile" [routerLink]="['/search']" [queryParams]="{ configuration: 'curatedPEDSnet' }">
+        <i class="fas fa-network-wired curated-icon" aria-hidden="true"></i>
+        <span class="curated-label">Get to know PEDSnet</span>
+        <span class="curated-sub">Sites, infrastructure and network resources</span>
+      </a>
+      <a class="curated-tile" [routerLink]="['/search']" [queryParams]="{ configuration: 'curatedAnalyst' }">
+        <i class="fas fa-chart-line curated-icon" aria-hidden="true"></i>
+        <span class="curated-label">Resources for Analysts</span>
+        <span class="curated-sub">Data quality, architecture and code</span>
+      </a>
+    </div>
+  </section>
+
   <hr class="pink-separator">
   <ds-recent-item-list *ngIf="recentSubmissionspageSize>0"></ds-recent-item-list>
 

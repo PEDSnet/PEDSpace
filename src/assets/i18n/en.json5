@@ -1993,6 +1993,12 @@
 
   "correction-type.manage-relation.action.notification.withdrawn": "Withdraw request sent.",
 
+  "curatedAnalyst.search.results.head": "Resources for Analysts",
+
+  "curatedStart.search.results.head": "Getting Started with PEDSpace",
+
+  "curatedPEDSnet.search.results.head": "Getting to Know PEDSnet",
+
   "curation.form.handle.hint": "Hint: Enter [your-handle-prefix]/0 to run a task across entire site (not all tasks may support this capability)",
 
   "curation.form.handle.label": "Handle:",
