@@ -49,12 +49,26 @@
             <ds-truncatable-part [id]="dso.id" [minLines]="1">
               <ng-container *ngIf="dso.firstMetadataValue('dspace.entity.type')">
                 
-                <!-- ConceptSet & Phenotype: Last Updated (dc.date), fallback to Created (dc.date.created) -->
-                <ng-container *ngIf="dso.firstMetadataValue('dspace.entity.type') === 'ConceptSet'">
-                  <strong>Refreshed:</strong> <span class="item-list-date" [innerHTML]="firstMetadataValue('dc.date.updated')"></span> 
-                </ng-container>
-                <ng-container *ngIf="dso.firstMetadataValue('dspace.entity.type') === 'Phenotype'">
-                  <strong>Refreshed:</strong> <span class="item-list-date" [innerHTML]="firstMetadataValue('dc.date.updated')"></span> 
+                <!-- ConceptSet and Phenotype: Refreshed date with Created fallback -->
+                <ng-container *ngIf="
+                    dso.firstMetadataValue('dspace.entity.type') === 'ConceptSet' ||
+                    dso.firstMetadataValue('dspace.entity.type') === 'Phenotype'
+                    && (
+                      dso.firstMetadataValue('dc.date.updated') ||
+                      dso.firstMetadataValue('dc.date.created')
+                    )
+                  ">
+
+                  <strong>Refreshed: </strong>
+
+                  <span
+                    class="item-list-date"
+                    [innerHTML]="
+                      dso.firstMetadataValue('dc.date.updated') ||
+                      dso.firstMetadataValue('dc.date.created')
+                    ">
+                  </span>
+
                 </ng-container>
                 
                 <!-- Study: Study Dates + Sponsor Site -->

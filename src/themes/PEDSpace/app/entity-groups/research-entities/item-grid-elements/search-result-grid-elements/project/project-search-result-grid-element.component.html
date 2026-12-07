@@ -66,13 +66,27 @@
         <strong>Developed: </strong> <span class="item-description card-text" [innerHTML]="dso.firstMetadataValue('dc.date.created')"></span>
       </p>
 
-      <p *ngIf="dso.firstMetadataValue('dspace.entity.type') === 'ConceptSet'">
-        <strong>Refreshed: </strong> <span class="item-description card-text" [innerHTML]="firstMetadataValue('dc.date.updated')"></span> 
+      <!-- ConceptSet and Phenotype: Refreshed date with Created fallback -->
+      <p *ngIf="
+          dso.firstMetadataValue('dspace.entity.type') === 'ConceptSet' ||
+          dso.firstMetadataValue('dspace.entity.type') === 'Phenotype'
+        "
+        class="item-description card-text">
+
+        <strong>Refreshed: </strong>
+
+        <span
+          [innerHTML]="
+            dso.firstMetadataValue('dc.date.updated') ||
+            dso.firstMetadataValue('dc.date.created') && (
+              dso.firstMetadataValue('dc.date.updated') ||
+              dso.firstMetadataValue('dc.date.created')
+            )
+          ">
+        </span>
+
       </p>
 
-      <p *ngIf="dso.firstMetadataValue('dspace.entity.type') === 'Phenotype'">
-        <strong>Refreshed: </strong> <span class="item-description card-text" [innerHTML]="firstMetadataValue('dc.date.updated')"></span> 
-      </p>
 
 
       <!-- Abstract -->
