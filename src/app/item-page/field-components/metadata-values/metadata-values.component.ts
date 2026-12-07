@@ -33,7 +33,8 @@ import { MarkdownDirective } from '../../../shared/utils/markdown.directive';
 import { ImageField } from '../../simple/field-components/specific-field/image-field';
 
 /**
- * This component renders the configured 'values' into the ds-metadata-field-wrapper component.
+ * This component renders the configured 'values' into the
+ * ds-metadata-field-wrapper component.
  * It puts the given 'separator' between each two values.
  */
 @Component({
@@ -41,11 +42,22 @@ import { ImageField } from '../../simple/field-components/specific-field/image-f
   styleUrls: ['./metadata-values.component.scss'],
   templateUrl: './metadata-values.component.html',
   standalone: true,
-  imports: [MetadataFieldWrapperComponent, NgFor, NgTemplateOutlet, NgIf, RouterLink, AsyncPipe, TranslateModule, MarkdownDirective, NgClass],
+  imports: [
+    MetadataFieldWrapperComponent,
+    NgFor,
+    NgTemplateOutlet,
+    NgIf,
+    RouterLink,
+    AsyncPipe,
+    TranslateModule,
+    MarkdownDirective,
+    NgClass,
+  ],
 })
 export class MetadataValuesComponent implements OnChanges {
 
-  @ViewChild('isDQCheckRequirementTemplate') isDQCheckRequirementTemplate: TemplateRef<any>;
+  @ViewChild('isDQCheckRequirementTemplate')
+  isDQCheckRequirementTemplate: TemplateRef<any>;
 
   // Add host binding to apply publisher class when isPublisher is true
   @HostBinding('class.publisher-content')
@@ -65,7 +77,7 @@ export class MetadataValuesComponent implements OnChanges {
   @Input() mdValues: MetadataValue[];
 
   /**
-   * The seperator used to split the metadata values (can contain HTML)
+   * The separator used to split the metadata values (can contain HTML)
    */
   @Input() separator: string;
 
@@ -75,9 +87,7 @@ export class MetadataValuesComponent implements OnChanges {
   @Input() label: string;
 
   /**
-   * Whether the {@link MarkdownDirective} should be used to render these metadata values.
-   * This will only have effect if {@link MarkdownConfig#enabled} is true.
-   * Mathjax will only be rendered if {@link MarkdownConfig#mathjax} is true.
+   * Whether the MarkdownDirective should be used.
    */
   @Input() enableMarkdown = false;
 
@@ -87,7 +97,7 @@ export class MetadataValuesComponent implements OnChanges {
   @Input() urlRegex?;
 
   /**
-   * This variable will be true if both {@link environment.markdown.enabled} and {@link enableMarkdown} are true.
+   * Whether Markdown should be rendered.
    */
   renderMarkdown;
 
@@ -99,17 +109,17 @@ export class MetadataValuesComponent implements OnChanges {
   @Input() browseDefinition?: BrowseDefinition;
 
   /**
-   * Optional {@code ImageField} reference that represents an image to be displayed inline.
+   * Optional ImageField reference displayed inline.
    */
   @Input() img?: ImageField;
 
   /**
-   * Whether the metadata value should be rendered as a button
+   * Whether metadata should be rendered as a button.
    */
   @Input() renderAsButton = false;
 
   /**
-   * Whether the metadata value should be rendered as a code snippet
+   * Whether metadata should be rendered as code.
    */
   @Input() renderAsCode = false;
 
@@ -118,95 +128,142 @@ export class MetadataValuesComponent implements OnChanges {
   @Input() isPublisher = false;
 
   /**
-   * The entity type of the metadata values
+   * Entity type of the metadata values.
    */
   @Input() entityType: string;
 
   /**
-   * Template string for inserting the metadata value into a sentence
+   * Template string for inserting metadata into a sentence.
    */
   @Input() sentenceTemplate?: string;
 
   /**
-   * Parts of the sentenceTemplate split at [value]
+   * Parts of the sentence template split at [value].
    */
   sentenceTemplateParts: string[] | null = null;
 
   /**
-   * Whether the metadata value should be rendered as a non-clickable badge
+   * Whether metadata should be rendered as a badge.
    */
   @Input() renderAsBadge = false;
 
   /**
-   * Flag to apply citation styling to markdown content
+   * Flag to apply citation styling to Markdown.
    */
   @Input() applyCitationStyling = false;
 
   /**
-   * Repository type for styling external links (github, bitbucket, etc.)
+   * Repository type for styling external links.
    */
   @Input() repo?: 'github' | 'bitbucket';
 
   /**
-   * Type of code snippet to render (affects which actions are shown)
+   * Type of code snippet to render.
    */
   @Input() codeType?: 'variable' | 'package' = 'package';
 
   hasValue = hasValue;
 
+  // ============================================================
+  // PEDSpace: Expandable code snippets
+  // ============================================================
+
+  readonly codePreviewLines = 20;
+
+  private expandedCodeSnippets = new Set<string>();
+
+  isLongCode(value: string): boolean {
+    return !!value &&
+      value.split(/\r\n|\n|\r/).length > this.codePreviewLines;
+  }
+
+  isCodeExpanded(value: string): boolean {
+    return this.expandedCodeSnippets.has(value);
+  }
+
+  toggleCode(value: string): void {
+    if (this.isCodeExpanded(value)) {
+      this.expandedCodeSnippets.delete(value);
+    } else {
+      this.expandedCodeSnippets.add(value);
+    }
+  }
+
+  getDisplayedCode(value: string): string {
+    if (!value) {
+      return '';
+    }
+
+    if (!this.isLongCode(value) || this.isCodeExpanded(value)) {
+      return value;
+    }
+
+    return value
+      .split(/\r\n|\n|\r/)
+      .slice(0, this.codePreviewLines)
+      .join('\n');
+  }
+
+  // ============================================================
+  // Existing component functionality
+  // ============================================================
+
   ngOnChanges(changes: SimpleChanges): void {
-    this.renderMarkdown = !!this.appConfig.markdown.enabled && this.enableMarkdown;
+    this.renderMarkdown =
+      !!this.appConfig.markdown.enabled && this.enableMarkdown;
 
     // Process the sentenceTemplate
-    if (this.sentenceTemplate && this.sentenceTemplate !== '[value]') {
-      // Split the sentence template and trim any extra spaces before/after parts
-      this.sentenceTemplateParts = this.sentenceTemplate.split('[value]');
+    if (this.sentenceTemplate &&
+        this.sentenceTemplate !== '[value]') {
+      this.sentenceTemplateParts =
+        this.sentenceTemplate.split('[value]');
     } else {
       this.sentenceTemplateParts = null;
     }
   }
 
   /**
-   * Does this metadata value have a configured link to a browse definition?
+   * Does this metadata value have a configured browse definition?
    */
   hasBrowseDefinition(): boolean {
     return hasValue(this.browseDefinition);
   }
 
   /**
-   * Does this metadata value have a valid URL that should be rendered as a link?
-   * @param value A MetadataValue being displayed
+   * Does this metadata value have a valid URL?
    */
   hasLink(value: MetadataValue): boolean {
     if (hasValue(this.urlRegex)) {
       const pattern = new RegExp(this.urlRegex);
       return pattern.test(value.value);
     }
-    // Check if the value looks like a URL (starts with http:// or https://)
+
     return /^https?:\/\/.+/.test(value.value);
   }
 
   /**
-   * Return a queryparams object for use in a link, with the key dependent on whether this browse
-   * definition is metadata browse, or item browse
-   * @param value the specific metadata value being linked
+   * Return query parameters for browse links.
    */
   getQueryParams(value) {
     if (!this.browseDefinition) {
       return {};
     }
+
     const queryParams = { startsWith: value };
-    // todo: should compare with type instead?
+
     // eslint-disable-next-line @typescript-eslint/no-unsafe-enum-comparison
-    if (this.browseDefinition.getRenderType() === VALUE_LIST_BROWSE_DEFINITION.value) {
+    if (
+      this.browseDefinition.getRenderType() ===
+      VALUE_LIST_BROWSE_DEFINITION.value
+    ) {
       return { value: value };
     }
+
     return queryParams;
   }
 
   /**
-   * Get the last item in a string separated by '::'
-   * @param value The string to split
+   * Get the last item in a string separated by '::'.
    */
   getLastItem(value: string): string {
     const parts = value.split('::');
@@ -215,33 +272,34 @@ export class MetadataValuesComponent implements OnChanges {
 
   /**
    * Should the metadata value be rendered as a button?
-   * @param mdValue The metadata value to check
    */
   shouldRenderAsButton(mdValue: MetadataValue): boolean {
-    return this.renderAsButton && !this.renderAsBadge && !this.renderAsCode;
+    return this.renderAsButton &&
+      !this.renderAsBadge &&
+      !this.renderAsCode;
   }
 
   /**
    * Should the metadata value be rendered as code?
-   * @param mdValue The metadata value to check
    */
   shouldRenderAsCode(mdValue: MetadataValue): boolean {
-    return this.renderAsCode && !this.renderAsButton && !this.renderAsBadge;
+    return this.renderAsCode &&
+      !this.renderAsButton &&
+      !this.renderAsBadge;
   }
 
   /**
-   * Checks if the given link value is an internal link.
-   * @param linkValue - The link value to check.
-   * @returns True if the link value starts with the base URL defined in the environment configuration, false otherwise.
+   * Check whether a URL is internal.
    */
   hasInternalLink(linkValue: string): boolean {
     return linkValue.startsWith(environment.ui.baseUrl);
   }
 
+  /**
+   * Determine button styling.
+   */
   getButtonClass(value: string): string {
-    // Check if the field is in a specific metadata field
     if (this.fieldName) {
-      // console.log('Field name:', this.fieldName);
       if (this.fieldName === 'local.dqcheck.outcomes') {
         return 'btn-response';
       } else if (this.fieldName === 'local.dqcheck.domain') {
@@ -263,28 +321,30 @@ export class MetadataValuesComponent implements OnChanges {
   }
 
   /**
-   * Should the metadata value be rendered as a badge?
-   * @param mdValue The metadata value to check
+   * Should metadata be rendered as a badge?
    */
   shouldRenderAsBadge(mdValue: MetadataValue): boolean {
     return this.renderAsBadge && !this.renderAsCode;
   }
 
   /**
-   * This method performs a validation and determines the target of the url.
-   * @returns - Returns the target url.
+   * Determine whether a link opens in the same or a new tab.
    */
-  getLinkAttributes(urlValue: string): { target: string, rel: string } {
+  getLinkAttributes(
+    urlValue: string,
+  ): { target: string, rel: string } {
     if (this.hasInternalLink(urlValue)) {
       return { target: '_self', rel: '' };
     } else {
-      return { target: '_blank', rel: 'noopener noreferrer' };
+      return {
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      };
     }
   }
 
   /**
-   * Get the appropriate icon class for the repository type
-   * @param repo - The repository type
+   * Get repository icon.
    */
   getRepoIcon(repo: string): string {
     switch (repo) {
@@ -298,11 +358,11 @@ export class MetadataValuesComponent implements OnChanges {
   }
 
   /**
-   * Get the appropriate text for the repository type
-   * @param repo - The repository type
+   * Get repository display text.
    */
   getRepoText(repo: string, urlValue?: string): string {
     const repoName = this.getRepoNameFromUrl(urlValue);
+
     if (repoName) {
       return repoName;
     }
@@ -317,13 +377,16 @@ export class MetadataValuesComponent implements OnChanges {
     }
   }
 
-  private getRepoNameFromUrl(urlValue?: string): string | null {
+  private getRepoNameFromUrl(
+    urlValue?: string,
+  ): string | null {
     if (!urlValue) {
       return null;
     }
 
     try {
       const parsedUrl = new URL(urlValue);
+
       const pathSegments = parsedUrl.pathname
         .split('/')
         .filter((segment) => segment.length > 0);
@@ -333,87 +396,125 @@ export class MetadataValuesComponent implements OnChanges {
       }
 
       const hostname = parsedUrl.hostname.toLowerCase();
-      let repoSegment = pathSegments[pathSegments.length - 1];
 
-      if (hostname === 'github.com' || hostname === 'www.github.com') {
-        repoSegment = pathSegments.length > 1 ? pathSegments[1] : pathSegments[0];
-      } else if (hostname === 'bitbucket.org' || hostname === 'www.bitbucket.org') {
-        repoSegment = pathSegments[0] === 'scm' && pathSegments.length > 2
-          ? pathSegments[2]
-          : (pathSegments.length > 1 ? pathSegments[1] : pathSegments[0]);
+      let repoSegment =
+        pathSegments[pathSegments.length - 1];
+
+      if (
+        hostname === 'github.com' ||
+        hostname === 'www.github.com'
+      ) {
+        repoSegment = pathSegments.length > 1
+          ? pathSegments[1]
+          : pathSegments[0];
+
+      } else if (
+        hostname === 'bitbucket.org' ||
+        hostname === 'www.bitbucket.org'
+      ) {
+        repoSegment =
+          pathSegments[0] === 'scm' &&
+          pathSegments.length > 2
+            ? pathSegments[2]
+            : (
+              pathSegments.length > 1
+                ? pathSegments[1]
+                : pathSegments[0]
+            );
       }
 
       repoSegment = repoSegment.replace(/\.git$/i, '');
+
       return repoSegment || null;
+
     } catch {
       return null;
     }
   }
 
   /**
-   * Copy text to clipboard using the modern Clipboard API
-   * @param text - The text to copy
+   * Copy text to clipboard using the modern Clipboard API.
    */
-  async copyToClipboard(text: string, event?: Event): Promise<void> {
+  async copyToClipboard(
+    text: string,
+    event?: Event,
+  ): Promise<void> {
     try {
       if (navigator.clipboard && window.isSecureContext) {
-        // Use the modern Clipboard API
         await navigator.clipboard.writeText(text);
-        this.showCopySuccess(event?.target as HTMLElement);
+
+        this.showCopySuccess(
+          event?.target as HTMLElement,
+        );
       } else {
-        // Fallback for older browsers or non-secure contexts
-        this.fallbackCopyToClipboard(text, event?.target as HTMLElement);
+        this.fallbackCopyToClipboard(
+          text,
+          event?.target as HTMLElement,
+        );
       }
     } catch (error) {
-      console.error('Failed to copy text to clipboard:', error);
+      console.error(
+        'Failed to copy text to clipboard:',
+        error,
+      );
+
       this.showCopyError();
     }
   }
 
   /**
-   * Fallback copy method for older browsers
-   * @param text - The text to copy
+   * Fallback copy method for older browsers.
    */
-  private fallbackCopyToClipboard(text: string, buttonElement?: HTMLElement): void {
+  private fallbackCopyToClipboard(
+    text: string,
+    buttonElement?: HTMLElement,
+  ): void {
     const textArea = document.createElement('textarea');
+
     textArea.value = text;
     textArea.style.position = 'fixed';
     textArea.style.left = '-999999px';
     textArea.style.top = '-999999px';
+
     document.body.appendChild(textArea);
+
     textArea.focus();
     textArea.select();
 
     try {
       const successful = document.execCommand('copy');
+
       if (successful) {
         this.showCopySuccess(buttonElement);
       } else {
         this.showCopyError();
       }
+
     } catch (error) {
       console.error('Fallback copy failed:', error);
       this.showCopyError();
+
     } finally {
       document.body.removeChild(textArea);
     }
   }
 
   /**
-   * Show success feedback for copy operation
+   * Show success feedback for copy operation.
    */
-  private showCopySuccess(buttonElement?: HTMLElement): void {
+  private showCopySuccess(
+    buttonElement?: HTMLElement,
+  ): void {
     if (buttonElement) {
-      // Add visual feedback to the button
       buttonElement.classList.add('copied');
 
-      // Change icon to checkmark temporarily
       const icon = buttonElement.querySelector('i');
+
       if (icon) {
         const originalClass = icon.className;
+
         icon.className = 'fas fa-check';
 
-        // Reset after animation
         setTimeout(() => {
           icon.className = originalClass;
           buttonElement.classList.remove('copied');
@@ -421,21 +522,25 @@ export class MetadataValuesComponent implements OnChanges {
       }
     }
 
-    console.log('Code copied to clipboard successfully!');
+    console.log(
+      'Code copied to clipboard successfully!',
+    );
   }
 
   /**
-   * Show error feedback for copy operation
+   * Show error feedback for copy operation.
    */
   private showCopyError(): void {
-    console.error('Failed to copy code to clipboard');
+    console.error(
+      'Failed to copy code to clipboard',
+    );
   }
 
   /**
-   * Check if this is a package code field that should show copy functionality
-   * @param fieldName - The field name to check
+   * Check whether this is a package code field.
    */
   isPackageCodeField(fieldName?: string): boolean {
-    return fieldName === 'local.code.package' || fieldName === 'local.package.code';
+    return fieldName === 'local.code.package' ||
+      fieldName === 'local.package.code';
   }
 }

@@ -5,26 +5,27 @@ $mauve: #E4C1F9;
 $tropical-indigo: #9381ff;
 $quinacridone-magenta: #8A3D63;
 
-// Base styles for the item-page-field class in the parent component
+
+// ============================================================
+// Base styles
+// ============================================================
+
 :host {
   .item-page-field {
     margin-bottom: 1.5rem;
   }
 }
 
-// Minimal publisher styling
+
+// ============================================================
+// Publisher styling
+// ============================================================
+
 :host.publisher-content {
   display: block;
-  
+
   ::ng-deep ds-metadata-field-wrapper {
-    // .simple-view-element-header {
-    //   font-size: 0.8rem;
-    //   font-weight: 500;
-    //   color: #777;
-    //   margin-bottom: 0.3rem;
-    // }
-    
-    // Style the actual content (PEDSnet text)
+
     .dont-break-out {
       font-size: 0.95rem;
       color: #555;
@@ -32,8 +33,7 @@ $quinacridone-magenta: #8A3D63;
       display: inline-block;
       padding-bottom: 2px;
       transition: all 0.2s ease;
-      
-      // Subtle underline effect on hover
+
       &::after {
         content: '';
         position: absolute;
@@ -44,10 +44,10 @@ $quinacridone-magenta: #8A3D63;
         background-color: rgba($redwood, 0.7);
         transition: all 0.3s ease;
       }
-      
+
       &:hover {
         color: $redwood;
-        
+
         &::after {
           width: 100%;
         }
@@ -56,7 +56,11 @@ $quinacridone-magenta: #8A3D63;
   }
 }
 
-// Animation for the gradient background
+
+// ============================================================
+// Gradient animation
+// ============================================================
+
 @keyframes gradientShift {
   0% {
     background-position: 0% 50%;
@@ -72,7 +76,10 @@ $quinacridone-magenta: #8A3D63;
 }
 
 
-// Button styles
+// ============================================================
+// Metadata buttons and badges
+// ============================================================
+
 .ds-metadata-value {
 
   &.btn,
@@ -81,7 +88,7 @@ $quinacridone-magenta: #8A3D63;
     padding: 0.375rem 0.75rem;
     font-size: 0.875rem;
     line-height: 1.5;
-    border-radius: 1.5rem; // More rounded for a modern look
+    border-radius: 1.5rem;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     display: inline-block;
     font-weight: 500;
@@ -95,7 +102,6 @@ $quinacridone-magenta: #8A3D63;
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     }
 
-    // Standard primary button style
     &.btn-outline-primary {
       color: $redwood;
       border: 1px solid $redwood;
@@ -108,7 +114,6 @@ $quinacridone-magenta: #8A3D63;
       }
     }
 
-    // Response field button style
     &.btn-response {
       color: $tropical-indigo;
       border: 1px solid $tropical-indigo;
@@ -121,7 +126,6 @@ $quinacridone-magenta: #8A3D63;
       }
     }
 
-    // Domain field button style
     &.btn-domain {
       color: $quinacridone-magenta;
       border: 1px solid $quinacridone-magenta;
@@ -134,20 +138,18 @@ $quinacridone-magenta: #8A3D63;
       }
     }
 
-    // DQ observation button - minimal subtle design
     &.btn-dq-observation {
       color: #607E64;
       border: 1px solid #607E64;
       background-color: rgba(#607E64, 0.05);
-      
+
       &:hover,
       &:focus {
-      color: $snow;
-      background-color: #607E64;
+        color: $snow;
+        background-color: #607E64;
       }
     }
 
-    // DQ category button 
     &.btn-dq-category {
       color: $snow;
       border: 1px solid $china-rose;
@@ -185,7 +187,6 @@ $quinacridone-magenta: #8A3D63;
     }
   }
 
-  // Badge styling
   &.badge {
     cursor: default;
     position: relative;
@@ -198,7 +199,12 @@ $quinacridone-magenta: #8A3D63;
       left: 0;
       right: 0;
       bottom: 0;
-      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+      );
       transform: translateX(-100%);
       transition: transform 0.5s;
     }
@@ -209,7 +215,11 @@ $quinacridone-magenta: #8A3D63;
   }
 }
 
-// Browse link styles
+
+// ============================================================
+// Browse links
+// ============================================================
+
 .ds-browse-link {
   color: $redwood;
   text-decoration: none;
@@ -241,8 +251,6 @@ $quinacridone-magenta: #8A3D63;
     color: darken($redwood, 25%);
     text-decoration: underline;
     text-decoration-thickness: 2px;
-    // border: 1px solid darken($redwood, 25%);
-    // border-radius: 2px;
   }
 
   &:active {
@@ -255,6 +263,11 @@ $quinacridone-magenta: #8A3D63;
     transform: none;
   }
 }
+
+
+// ============================================================
+// Punctuation-only browse links
+// ============================================================
 
 .punctuation-only {
   padding: 0.1rem !important;
@@ -295,6 +308,11 @@ $quinacridone-magenta: #8A3D63;
   }
 }
 
+
+// ============================================================
+// Data quality requirement links
+// ============================================================
+
 .dqcheck-requirement {
   display: inline-block;
   background-color: #f0f0f0;
@@ -323,7 +341,11 @@ $quinacridone-magenta: #8A3D63;
   }
 }
 
-// Responsive adjustments
+
+// ============================================================
+// Responsive publisher styling
+// ============================================================
+
 @media (max-width: 768px) {
   :host.publisher-content {
     margin-top: 1.5rem;
@@ -331,68 +353,166 @@ $quinacridone-magenta: #8A3D63;
   }
 }
 
+
+// ============================================================
 // Code snippet styles
+// ============================================================
+
 .code-snippet-container {
-  display: inline-block;
-  // margin: 0.25rem 0;
-  
-  .code-context {
-    color: #666;
-    font-size: 0.9rem;
-  }
-  
+  display: block;
+  width: 100%;
+  max-width: 100%;
+
   .code-with-actions {
-    display: inline-flex;
+    display: flex;
     align-items: flex-start;
-    gap: 0.5rem;
-    position: relative;
+    gap: 0.75rem;
+    width: 100%;
+    min-width: 0;
   }
-  
+
+  .code-display-wrapper {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .code-snippet {
-    display: inline-block;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+
     background-color: #f8f9fa;
     border: 1px solid #e9ecef;
     border-radius: 6px;
+
     padding: 0.75rem 1rem;
-    margin: 0 0.25rem;
-    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+    margin: 0;
+
+    font-family:
+      'Monaco',
+      'Menlo',
+      'Ubuntu Mono',
+      'Consolas',
+      monospace;
+
     font-size: 0.875rem;
     line-height: 1.4;
     color: #495057;
+
     white-space: pre-wrap;
-    word-break: break-all;
-    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    transition: all 0.2s ease;
-    
-    &:hover {
-      background-color: #e9ecef;
-      border-color: #dee2e6;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    }
-    
-    // Dark mode support
+
     @media (prefers-color-scheme: dark) {
       background-color: #2d3748;
       border-color: #4a5568;
       color: #e2e8f0;
-      
-      &:hover {
-        background-color: #4a5568;
-        border-color: #718096;
-      }
     }
   }
-  
+
+  // Gradient overlay at the bottom of long snippets
+.code-expand-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  min-height: 5rem;
+  padding: 2rem 0.75rem 0.75rem;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(248, 249, 250, 0),
+    rgba(248, 249, 250, 0.95) 65%,
+    #f8f9fa 100%
+  );
+
+  border-radius: 0 0 6px 6px;
+
+  // Expanded state: move below the code
+  &.expanded {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
+
+    min-height: 0;
+    padding: 0.75rem 0.5rem 0.25rem;
+
+    background: none;
+    border-radius: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    background: linear-gradient(
+      to bottom,
+      rgba(45, 55, 72, 0),
+      #2d3748 100%
+    );
+
+    &.expanded {
+      background: none;
+    }
+  }
+}
+
+  // Link-style expansion control
+  .code-expand-link {
+    background: none;
+    border: none;
+
+    color: $midnight-green;
+    font-family: "proxima-nova", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    text-decoration: none;
+    text-underline-offset: 3px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    padding: 0.25rem 0.5rem;
+
+    &:hover {
+      color: $redwood;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $midnight-green;
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .fas {
+      font-size: 0.75rem;
+    }
+  }
+
   .code-actions {
+    flex: 0 0 auto;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
     margin-top: 0.1rem;
   }
-  
+
+  // ==========================================================
+  // Copy button - original PEDSpace styling
+  // ==========================================================
+
   .copy-btn {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: $midnight-green;
     border: none;
     border-radius: 4px;
     width: 32px;
@@ -407,7 +527,7 @@ $quinacridone-magenta: #8A3D63;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     position: relative;
     overflow: hidden;
-    
+
     &::before {
       content: '';
       position: absolute;
@@ -415,109 +535,65 @@ $quinacridone-magenta: #8A3D63;
       left: -100%;
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+      );
       transition: left 0.5s ease;
     }
-    
+
     &:hover {
-      transform: translateY(-1px);
       box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-      background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
-      
+      background: $redwood;
+
       &::before {
         left: 100%;
       }
     }
-    
+
     &:active {
       transform: translateY(0);
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     }
-    
+
     &:focus {
       outline: none;
       box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
     }
-    
-    // Success animation when copied
+
     &.copied {
-      background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+      background: linear-gradient(
+        135deg,
+        #48bb78 0%,
+        #38a169 100%
+      );
       animation: copySuccess 0.6s ease;
-      
+
       .fas {
         animation: checkmark 0.6s ease;
       }
     }
   }
-  
-  .tooltip-container {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: help;
-    width: auto;
-    height: auto;
-    padding: 0;
-    margin-left: 0.25rem;
-    background: none;
-    border: none;
-    transition: none;
-
-    .tooltip-icon {
-      color: #6c757d;
-      font-size: 0.875rem;
-      transition: color 0.2s ease;
-    }
-    
-    &:hover {
-      .tooltip-icon {
-        color: #495057;
-      }
-    }
-
-    // Simple, subtle tooltip styling
-    &:hover::after {
-      content: attr(data-tooltip);
-      position: absolute;
-      bottom: 120%;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: rgba(0, 0, 0, 0.8);
-      color: white;
-      padding: 0.5rem 0.75rem;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      white-space: nowrap;
-      z-index: 1000;
-      pointer-events: none;
-      opacity: 0;
-      animation: tooltipFadeIn 0.2s ease forwards;
-    }
-
-    // Simple tooltip arrow
-    &:hover::before {
-      content: '';
-      position: absolute;
-      bottom: 112%;
-      left: 50%;
-      transform: translateX(-50%);
-      border: 4px solid transparent;
-      border-top-color: rgba(0, 0, 0, 0.8);
-      z-index: 1001;
-      opacity: 0;
-      animation: tooltipFadeIn 0.2s ease forwards;
-    }
-  }
 }
+
+
+
+
+// ============================================================
+// Copy success animation
+// ============================================================
 
 @keyframes copySuccess {
   0% {
     transform: scale(1);
   }
+
   50% {
     transform: scale(1.1);
   }
+
   100% {
     transform: scale(1);
   }
@@ -527,9 +603,11 @@ $quinacridone-magenta: #8A3D63;
   0% {
     transform: scale(1);
   }
+
   50% {
     transform: scale(1.2);
   }
+
   100% {
     transform: scale(1);
   }
@@ -540,13 +618,18 @@ $quinacridone-magenta: #8A3D63;
     opacity: 0;
     transform: translateX(5px) translateY(5px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0) translateY(0);
   }
 }
 
-// Repository link styles
+
+// ============================================================
+// Repository link styling
+// ============================================================
+
 .repo-link {
   display: inline-flex;
   align-items: center;
@@ -562,7 +645,7 @@ $quinacridone-magenta: #8A3D63;
   position: relative;
   overflow: hidden;
   min-height: 44px;
-  
+
   &::before {
     content: '';
     position: absolute;
@@ -570,94 +653,113 @@ $quinacridone-magenta: #8A3D63;
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    background: linear-gradient(
+      45deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
     transform: translateX(-100%);
     transition: transform 0.6s ease;
   }
-  
+
   &:hover::before {
     transform: translateX(100%);
   }
-  
+
   .repo-text {
     font-weight: 600;
     letter-spacing: 0.025em;
   }
-  
+
   .external-icon {
     font-size: 0.75rem;
     opacity: 0.7;
     transition: all 0.3s ease;
   }
-  
+
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     text-decoration: none;
-    
+
     .external-icon {
       opacity: 1;
       transform: translateX(2px);
     }
   }
-  
+
   &:active {
     transform: translateY(0);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   }
-  
+
   // GitHub styling
   &.repo-github {
-    background: linear-gradient(135deg, #24292e 0%, #2f363d 100%);
+    background: linear-gradient(
+      135deg,
+      #24292e 0%,
+      #2f363d 100%
+    );
     color: #ffffff;
     border: 1px solid #444d56;
-    
+
     &:hover {
-      background: linear-gradient(135deg, #2f363d 0%, #24292e 100%);
+      background: linear-gradient(
+        135deg,
+        #2f363d 0%,
+        #24292e 100%
+      );
       color: #ffffff;
       border-color: #586069;
     }
-    
+
     &:focus {
       outline: 2px solid #0366d6;
       outline-offset: 2px;
     }
   }
-  
+
   // Bitbucket styling
   &.repo-bitbucket {
-    background: linear-gradient(135deg, #0052cc 0%, #0065ff 100%);
+    background: linear-gradient(
+      135deg,
+      #0052cc 0%,
+      #0065ff 100%
+    );
     color: #ffffff;
     border: 1px solid #0747a6;
-    
+
     &:hover {
-      background: linear-gradient(135deg, #0065ff 0%, #0052cc 100%);
+      background: linear-gradient(
+        135deg,
+        #0065ff 0%,
+        #0052cc 100%
+      );
       color: #ffffff;
       border-color: #2684ff;
     }
-    
+
     &:focus {
       outline: 2px solid #2684ff;
       outline-offset: 2px;
     }
   }
-  
-  // Responsive adjustments
+
   @media (max-width: 768px) {
     padding: 0.5rem 1rem;
     font-size: 0.85rem;
     gap: 0.4rem;
   }
-  
-  // Accessibility improvements
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
     transform: none;
-    
+
     &:hover {
       transform: none;
     }
-    
+
     &::before {
       display: none;
     }

@@ -1,192 +1,526 @@
-<ds-metadata-field-wrapper 
-  [label]="label | translate" 
-  [tooltip]="renderAsCode && codeType === 'variable' ? 'Analysts, use this name to reference this variable in your study DAP.' : null">
+<ds-metadata-field-wrapper
+  [label]="label | translate"
+  [tooltip]="renderAsCode && codeType === 'variable'
+    ? 'Analysts, use this name to reference this variable in your study DAP.'
+    : null">
+
   <ng-container *ngFor="let mdValue of mdValues; let last = last;">
-    <!-- Simplified logic: prioritize repo when both repo and URL detected -->
+
+    <!-- Prioritize repository links -->
     <ng-container *ngIf="repo && hasLink(mdValue)">
-      <ng-container *ngTemplateOutlet="repoLink; context: { value: mdValue.value, repo: repo, sentenceTemplateParts: sentenceTemplateParts }"></ng-container>
-    </ng-container>
-    <ng-container *ngIf="!(repo && hasLink(mdValue))">
-      <ng-container *ngTemplateOutlet="
-        isDQCheckRequirement ? isDQCheckRequirementTemplate :
-        (renderMarkdown ? markdown :
-          (hasLink(mdValue) ? (hasValue(img) ? linkImg : link) :
-            (hasBrowseDefinition() ?
-              (shouldRenderAsBadge(mdValue) ? badge :
-                (shouldRenderAsButton(mdValue) ? buttonlink :
-                  (shouldRenderAsCode(mdValue) ? 
-                    (codeType === 'variable' ? codeSnippetVariable : codeSnippetPackage) : 
-                    browselink)
-                )
-              ) : (shouldRenderAsCode(mdValue) ? 
-                (codeType === 'variable' ? codeSnippetVariable : codeSnippetPackage) : 
-                simple)
-            )
-          )
-        ); context: { value: mdValue.value, img: img, mdValue: mdValue, sentenceTemplateParts: sentenceTemplateParts, repo: repo }">
+      <ng-container
+        *ngTemplateOutlet="
+          repoLink;
+          context: {
+            value: mdValue.value,
+            repo: repo,
+            sentenceTemplateParts: sentenceTemplateParts
+          }">
       </ng-container>
     </ng-container>
-    <span class="separator" *ngIf="!last" [innerHTML]="separator"></span>
+
+    <ng-container *ngIf="!(repo && hasLink(mdValue))">
+
+      <ng-container
+        *ngTemplateOutlet="
+          isDQCheckRequirement
+            ? isDQCheckRequirementTemplate
+            : (
+              renderMarkdown
+                ? markdown
+                : (
+                  hasLink(mdValue)
+                    ? (hasValue(img) ? linkImg : link)
+                    : (
+                      hasBrowseDefinition()
+                        ? (
+                          shouldRenderAsBadge(mdValue)
+                            ? badge
+                            : (
+                              shouldRenderAsButton(mdValue)
+                                ? buttonlink
+                                : (
+                                  shouldRenderAsCode(mdValue)
+                                    ? (
+                                      codeType === 'variable'
+                                        ? codeSnippetVariable
+                                        : codeSnippetPackage
+                                    )
+                                    : browselink
+                                )
+                            )
+                        )
+                        : (
+                          shouldRenderAsCode(mdValue)
+                            ? (
+                              codeType === 'variable'
+                                ? codeSnippetVariable
+                                : codeSnippetPackage
+                            )
+                            : simple
+                        )
+                    )
+                )
+            );
+          context: {
+            value: mdValue.value,
+            img: img,
+            mdValue: mdValue,
+            sentenceTemplateParts: sentenceTemplateParts,
+            repo: repo
+          }">
+      </ng-container>
+
+    </ng-container>
+
+    <span
+      class="separator"
+      *ngIf="!last"
+      [innerHTML]="separator">
+    </span>
+
   </ng-container>
+
 </ds-metadata-field-wrapper>
 
-<!-- Repository link template (GitHub / Bitbucket) -->
-<ng-template #repoLink let-value="value" let-repo="repo" let-sentenceTemplateParts="sentenceTemplateParts">
+
+<!-- ========================================================= -->
+<!-- Repository links -->
+<!-- ========================================================= -->
+
+<ng-template
+  #repoLink
+  let-value="value"
+  let-repo="repo"
+  let-sentenceTemplateParts="sentenceTemplateParts">
+
   <span class="dont-break-out">
-    <ng-container *ngIf="sentenceTemplateParts; else defaultRepoContent">
+
+    <ng-container
+      *ngIf="sentenceTemplateParts; else defaultRepoContent">
+
       {{ sentenceTemplateParts[0] }}
-      <a [ngClass]="['repo-link', 'repo-' + repo]" target="_blank" rel="noopener noreferrer" [href]="value">
-        <i [ngClass]="getRepoIcon(repo)" aria-hidden="true"></i>
-        <span class="repo-text">{{ getRepoText(repo, value) }}</span>
-        <i class="fas fa-external-link-alt external-icon" aria-hidden="true"></i>
+
+      <a
+        [ngClass]="['repo-link', 'repo-' + repo]"
+        target="_blank"
+        rel="noopener noreferrer"
+        [href]="value">
+
+        <i
+          [ngClass]="getRepoIcon(repo)"
+          aria-hidden="true">
+        </i>
+
+        <span class="repo-text">
+          {{ getRepoText(repo, value) }}
+        </span>
+
+        <i
+          class="fas fa-external-link-alt external-icon"
+          aria-hidden="true">
+        </i>
+
       </a>
+
       {{ sentenceTemplateParts[1] }}
+
     </ng-container>
+
     <ng-template #defaultRepoContent>
-      <a [ngClass]="['repo-link', 'repo-' + repo]" target="_blank" rel="noopener noreferrer" [href]="value">
-        <i [ngClass]="getRepoIcon(repo)" aria-hidden="true"></i>
-        <span class="repo-text">{{ getRepoText(repo, value) }}</span>
-        <i class="fas fa-external-link-alt external-icon" aria-hidden="true"></i>
+
+      <a
+        [ngClass]="['repo-link', 'repo-' + repo]"
+        target="_blank"
+        rel="noopener noreferrer"
+        [href]="value">
+
+        <i
+          [ngClass]="getRepoIcon(repo)"
+          aria-hidden="true">
+        </i>
+
+        <span class="repo-text">
+          {{ getRepoText(repo, value) }}
+        </span>
+
+        <i
+          class="fas fa-external-link-alt external-icon"
+          aria-hidden="true">
+        </i>
+
       </a>
+
     </ng-template>
+
   </span>
+
 </ng-template>
 
-<!-- Render value as markdown -->
-<ng-template #markdown let-value="value" let-sentenceTemplateParts="sentenceTemplateParts">
+
+<!-- ========================================================= -->
+<!-- Markdown -->
+<!-- ========================================================= -->
+
+<ng-template
+  #markdown
+  let-value="value"
+  let-sentenceTemplateParts="sentenceTemplateParts">
+
   <span class="dont-break-out">
-    <ng-container *ngIf="sentenceTemplateParts; else defaultContent">
+
+    <ng-container
+      *ngIf="sentenceTemplateParts; else defaultContent">
+
       {{ sentenceTemplateParts[0] }}
-      <span [dsMarkdown]="value" [applyCitationStyling]="applyCitationStyling">
+
+      <span
+        [dsMarkdown]="value"
+        [applyCitationStyling]="applyCitationStyling">
       </span>
+
       {{ sentenceTemplateParts[1] }}
+
     </ng-container>
+
     <ng-template #defaultContent>
-      <span [dsMarkdown]="value" [applyCitationStyling]="applyCitationStyling">
+
+      <span
+        [dsMarkdown]="value"
+        [applyCitationStyling]="applyCitationStyling">
       </span>
+
     </ng-template>
+
   </span>
+
 </ng-template>
 
 
-<!-- Render value as a link (href and label) -->
-<ng-template #link let-value="value" let-sentenceTemplateParts="sentenceTemplateParts">
+<!-- ========================================================= -->
+<!-- Standard links -->
+<!-- ========================================================= -->
+
+<ng-template
+  #link
+  let-value="value"
+  let-sentenceTemplateParts="sentenceTemplateParts">
+
   <span class="dont-break-out">
-    <ng-container *ngIf="sentenceTemplateParts; else defaultContent">
+
+    <ng-container
+      *ngIf="sentenceTemplateParts; else defaultContent">
+
       {{ sentenceTemplateParts[0] }}
-      <a class="ds-simple-metadata-link" target="_blank" [href]="value">
+
+      <a
+        class="ds-simple-metadata-link"
+        target="_blank"
+        [href]="value">
         {{ value }}
       </a>
+
       {{ sentenceTemplateParts[1] }}
+
     </ng-container>
+
     <ng-template #defaultContent>
-      <a class="ds-simple-metadata-link" target="_blank" [href]="value">
+
+      <a
+        class="ds-simple-metadata-link"
+        target="_blank"
+        [href]="value">
         {{ value }}
       </a>
+
     </ng-template>
+
   </span>
+
 </ng-template>
 
 
+<!-- ========================================================= -->
+<!-- Links with images -->
+<!-- ========================================================= -->
 
-<!-- Render value as a link with icon -->
-<ng-template #linkImg let-img="img" let-value="value">
-      <a class="dont-break-out ds-simple-metadata-link"
-      [href]="value"
-      [attr.target]="getLinkAttributes(value).target"
-      [attr.rel]="getLinkAttributes(value).rel">
-      {{value}}
-    <img class="link-logo"
+<ng-template
+  #linkImg
+  let-img="img"
+  let-value="value">
+
+  <a
+    class="dont-break-out ds-simple-metadata-link"
+    [href]="value"
+    [attr.target]="getLinkAttributes(value).target"
+    [attr.rel]="getLinkAttributes(value).rel">
+
+    {{ value }}
+
+    <img
+      class="link-logo"
       [alt]="img.alt | translate"
       [style.height]="'var(' + img.heightVar + ', --ds-item-page-img-field-default-inline-height)'"
       [src]="img.URI"/>
-    {{value}}
+
+    {{ value }}
+
   </a>
+
 </ng-template>
 
-<!-- Render simple value in a span  -->
-<ng-template #simple let-value="value" let-sentenceTemplateParts="sentenceTemplateParts">
+
+<!-- ========================================================= -->
+<!-- Simple metadata -->
+<!-- ========================================================= -->
+
+<ng-template
+  #simple
+  let-value="value"
+  let-sentenceTemplateParts="sentenceTemplateParts">
+
   <span class="dont-break-out preserve-line-breaks">
-    <ng-container *ngIf="sentenceTemplateParts; else defaultContent">
+
+    <ng-container
+      *ngIf="sentenceTemplateParts; else defaultContent">
+
       {{ sentenceTemplateParts[0] }}{{ value }}{{ sentenceTemplateParts[1] }}
+
     </ng-container>
+
     <ng-template #defaultContent>
       {{ value }}
     </ng-template>
+
   </span>
+
 </ng-template>
 
-<!-- Render value as a link to browse index -->
-<ng-template #browselink let-value="value" let-mdValue="mdValue" let-sentenceTemplateParts="sentenceTemplateParts">
+
+<!-- ========================================================= -->
+<!-- Browse links -->
+<!-- ========================================================= -->
+
+<ng-template
+  #browselink
+  let-value="value"
+  let-mdValue="mdValue"
+  let-sentenceTemplateParts="sentenceTemplateParts">
+
   <span class="dont-break-out preserve-line-breaks">
-    <ng-container *ngIf="sentenceTemplateParts; else defaultContent">
+
+    <ng-container
+      *ngIf="sentenceTemplateParts; else defaultContent">
+
       {{ sentenceTemplateParts[0] }}
-      <a class="ds-browse-link punctuation-only"
-         [routerLink]="['/browse', browseDefinition.id]"
-         [queryParams]="getQueryParams(value)">
+
+      <a
+        class="ds-browse-link punctuation-only"
+        [routerLink]="['/browse', browseDefinition.id]"
+        [queryParams]="getQueryParams(value)">
+
         {{ value.includes('::') ? getLastItem(value) : value }}
+
       </a>
+
       {{ sentenceTemplateParts[1] }}
+
     </ng-container>
+
     <ng-template #defaultContent>
-      <a class="ds-browse-link"
-         [routerLink]="['/browse', browseDefinition.id]"
-         [queryParams]="getQueryParams(value)">
+
+      <a
+        class="ds-browse-link"
+        [routerLink]="['/browse', browseDefinition.id]"
+        [queryParams]="getQueryParams(value)">
+
         {{ value.includes('::') ? getLastItem(value) : value }}
+
       </a>
+
     </ng-template>
+
   </span>
+
 </ng-template>
 
 
+<!-- ========================================================= -->
+<!-- Browse buttons -->
+<!-- ========================================================= -->
 
-<!-- Render value as a button to browse index -->
-<ng-template #buttonlink let-value="value" let-mdValue="mdValue">
-  <button [ngClass]="['btn', 'btn-sm', 'ds-metadata-value', getButtonClass(value)]"
-          [routerLink]="['/browse', browseDefinition.id]"
-          [queryParams]="getQueryParams(value)">
+<ng-template
+  #buttonlink
+  let-value="value"
+  let-mdValue="mdValue">
+
+  <button
+    [ngClass]="[
+      'btn',
+      'btn-sm',
+      'ds-metadata-value',
+      getButtonClass(value)
+    ]"
+    [routerLink]="['/browse', browseDefinition.id]"
+    [queryParams]="getQueryParams(value)">
+
     {{ value.includes('::') ? getLastItem(value) : value }}
+
   </button>
+
 </ng-template>
 
 
-<ng-template #badge let-value="value" let-mdValue="mdValue">
-  <span [ngClass]="['badge', 'ds-metadata-value', getButtonClass(value)]">
+<!-- ========================================================= -->
+<!-- Badges -->
+<!-- ========================================================= -->
+
+<ng-template
+  #badge
+  let-value="value"
+  let-mdValue="mdValue">
+
+  <span
+    [ngClass]="[
+      'badge',
+      'ds-metadata-value',
+      getButtonClass(value)
+    ]">
+
     {{ value.includes('::') ? getLastItem(value) : value }}
+
   </span>
+
 </ng-template>
 
-<ng-template #isDQCheckRequirementTemplate let-value="value" let-mdValue="mdValue">
-  <a class="dqcheck-requirement"
-     [routerLink]="['/browse', 'requirement']"
-     [queryParams]="{ value: value }">
+
+<!-- ========================================================= -->
+<!-- Data quality requirements -->
+<!-- ========================================================= -->
+
+<ng-template
+  #isDQCheckRequirementTemplate
+  let-value="value"
+  let-mdValue="mdValue">
+
+  <a
+    class="dqcheck-requirement"
+    [routerLink]="['/browse', 'requirement']"
+    [queryParams]="{ value: value }">
+
     {{ value }}
+
   </a>
+
 </ng-template>
 
-<!-- Render value as a variable name code snippet (no tooltip, no copy) -->
-<ng-template #codeSnippetVariable let-value="value" let-sentenceTemplateParts="sentenceTemplateParts">
-  <div class="code-snippet-container">
-    <div class="code-with-actions">
-      <code class="code-snippet">{{ value }}</code>
-    </div>
-  </div>
-</ng-template>
 
-<!-- Render value as a package code snippet (with copy button, no tooltip) -->
-<ng-template #codeSnippetPackage let-value="value" let-sentenceTemplateParts="sentenceTemplateParts">
+<!-- ========================================================= -->
+<!-- PEDSpace: Variable code snippets -->
+<!-- ========================================================= -->
+
+<ng-template #codeSnippetVariable let-value="value">
+
   <div class="code-snippet-container">
+
     <div class="code-with-actions">
-      <code class="code-snippet">{{ value }}</code>
-      <div class="code-actions">
-        <!-- Copy to clipboard button only -->
-        <button class="copy-btn" 
-                (click)="copyToClipboard(value, $event)"
-                [attr.aria-label]="'Copy code to clipboard'"
-                title="Copy to clipboard">
-          <i class="fas fa-copy" aria-hidden="true"></i>
-        </button>
+
+      <div class="code-display-wrapper">
+
+        <code class="code-snippet">{{ getDisplayedCode(value) }}</code>
+
+        <div
+          *ngIf="isLongCode(value)"
+          class="code-expand-overlay"
+          [class.expanded]="isCodeExpanded(value)">
+
+          <button
+            type="button"
+            class="code-expand-link"
+            [attr.aria-expanded]="isCodeExpanded(value)"
+            (click)="toggleCode(value)">
+
+            {{ isCodeExpanded(value) ? 'Collapse Code' : 'Expand Code' }}
+
+            <i
+              class="fas"
+              [ngClass]="isCodeExpanded(value)
+                ? 'fa-chevron-up'
+                : 'fa-chevron-down'"
+              aria-hidden="true">
+            </i>
+
+          </button>
+
+        </div>
+
       </div>
+
     </div>
+
   </div>
+
+</ng-template>
+
+
+<!-- ========================================================= -->
+<!-- PEDSpace: Package code snippets -->
+<!-- ========================================================= -->
+
+<ng-template #codeSnippetPackage let-value="value">
+
+  <div class="code-snippet-container">
+
+    <div class="code-with-actions">
+
+      <div class="code-display-wrapper">
+
+        <code class="code-snippet">{{ getDisplayedCode(value) }}</code>
+
+        <div
+          *ngIf="isLongCode(value)"
+          class="code-expand-overlay"
+          [class.expanded]="isCodeExpanded(value)">
+
+          <button
+            type="button"
+            class="code-expand-link"
+            [attr.aria-expanded]="isCodeExpanded(value)"
+            (click)="toggleCode(value)">
+
+            {{ isCodeExpanded(value) ? 'Collapse Code' : 'Expand Code' }}
+
+            <i
+              class="fas"
+              [ngClass]="isCodeExpanded(value)
+                ? 'fa-chevron-up'
+                : 'fa-chevron-down'"
+              aria-hidden="true">
+            </i>
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="code-actions">
+
+        <button
+          type="button"
+          class="copy-btn"
+          (click)="copyToClipboard(value, $event)"
+          aria-label="Copy code to clipboard"
+          title="Copy to clipboard">
+
+          <i class="fas fa-copy" aria-hidden="true"></i>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </ng-template>
