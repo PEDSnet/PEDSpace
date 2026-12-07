@@ -16,27 +16,27 @@ import { ObjectCollectionComponent } from '../../../../../../app/shared/object-c
 import { SearchExportCsvComponent } from '../../../../../../app/shared/search/search-export-csv/search-export-csv.component';
 import { SearchResultsComponent as BaseComponent } from '../../../../../../app/shared/search/search-results/search-results.component';
 import { SearchResultsSkeletonComponent } from '../../../../../../app/shared/search/search-results/search-results-skeleton/search-results-skeleton.component';
+import { CuratedNoticeComponent } from 'src/themes/PEDSpace/app/shared/curated-notice/curated-notice.component';
 
 @Component({
   selector: 'ds-themed-search-results',
-  // templateUrl: './search-results.component.html',
   templateUrl: '../../../../../../app/shared/search/search-results/search-results.component.html',
-  styleUrls: ['../../../../../../app/shared/search/search-results/search-results.component.scss'],
   animations: [
     fadeIn,
     fadeInOut,
   ],
   standalone: true,
   imports: [
-    AsyncPipe,
-    ErrorComponent,
     NgIf,
-    NgxSkeletonLoaderModule,
-    ObjectCollectionComponent,
-    RouterLink,
     SearchExportCsvComponent,
+    ObjectCollectionComponent,
+    NgxSkeletonLoaderModule,
     SearchResultsSkeletonComponent,
+    ErrorComponent,
+    RouterLink,
     TranslateModule,
+    AsyncPipe,
+    CuratedNoticeComponent,
   ],
 })
 export class SearchResultsComponent extends BaseComponent {

@@ -38,6 +38,7 @@ import { SearchSidebarComponent as BaseComponent } from '../../../../../../app/s
 import { SearchSwitchConfigurationComponent } from '../../../../../../app/shared/search/search-switch-configuration/search-switch-configuration.component';
 import { ViewModeSwitchComponent } from '../../../../../../app/shared/view-mode-switch/view-mode-switch.component';
 import { PedspaceViewToggleComponent } from '../pedspace-view-toggle/pedspace-view-toggle.component';
+import { CuratedNoticeComponent } from 'src/themes/PEDSpace/app/shared/curated-notice/curated-notice.component';
 
 
 @Component({
@@ -51,7 +52,7 @@ import { PedspaceViewToggleComponent } from '../pedspace-view-toggle/pedspace-vi
     },
   ],
   standalone: true,
-  imports: [NgIf, ViewModeSwitchComponent, SearchSwitchConfigurationComponent, ThemedSearchFiltersComponent, ThemedSearchSettingsComponent, TranslateModule, AdvancedSearchComponent, AsyncPipe, PedspaceViewToggleComponent],
+  imports: [NgIf, ViewModeSwitchComponent, SearchSwitchConfigurationComponent, ThemedSearchFiltersComponent, ThemedSearchSettingsComponent, TranslateModule, AdvancedSearchComponent, AsyncPipe, PedspaceViewToggleComponent, CuratedNoticeComponent],
 })
 export class SearchSidebarComponent extends BaseComponent implements DoCheck {
   /** UUID of the PEDSnet Studies community — always shows the project toggle. */

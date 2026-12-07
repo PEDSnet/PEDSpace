@@ -166,6 +166,13 @@ body {
   color: #444;
 }
 
+.show-all-btn {
+  color: var(--ped-midnight, #0D4254);
+  border-color: var(--ped-midnight, #0D4254);
+  border-radius: 999px;
+  margin-bottom: 1rem;
+  &:hover { background: var(--ped-midnight, #0D4254); color: #fff; }
+}
 
 // ─── Uniform-height grid cards (#176) ──────────────────────────────────────
 // 3-column grid (3×4 with 12 results/page) to match the main PEDSnet website.
