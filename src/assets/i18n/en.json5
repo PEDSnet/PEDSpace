@@ -4011,6 +4011,10 @@
 
   "menu.header.nav.description": "Admin navigation bar",
 
+  "menu.header.pedsnet.title": "Go to the PEDSnet website (opens in a new tab)",
+
+  "menu.header.pedspace.home": "PEDSpace Home",
+
   "menu.section.access_control_authorizations": "Authorizations",
   
   "menu.section.browse_global_by_observation": "By Data Result Observation",

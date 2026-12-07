@@ -5,50 +5,114 @@
     background-color: var(--ds-header-bg);
   }
 
+  .header-content {
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .brand-group {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
   .pedsnet-logo {
     max-height: 64px;
     width: auto;
+    max-width: 100%;
 
-    @media screen and (max-width: map-get($grid-breakpoints, md)-0.02) {
+    @media screen and (max-width: 767.98px) {
       max-height: 44px;
     }
   }
 
-  /* Log In and other utility icons in header */
+  .brand-divider {
+    flex: 0 0 1px;
+    height: 40px;
+    margin: 0 0.75rem;
+    background-color: $midnight-green;
+    opacity: 0.3;
+
+    @media screen and (max-width: 767.98px) {
+      height: 28px;
+      margin: 0 0.5rem;
+    }
+  }
+
+  .pedspace-home-link {
+    color: $midnight-green;
+    font-family: "proxima-nova", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+    gap: 0.35rem;
+    padding: 0.35rem 0.45rem;
+    border-radius: 0.375rem;
+    text-decoration: none;
+
+    .home-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .pedspace-wordmark {
+      display: inline-block;
+      line-height: 1.25;
+    }
+
+    &:hover,
+    &:focus {
+      color: var(--ds-header-icon-color-hover, #{$midnight-green});
+      //background-color: rgba(0, 0, 0, 0.05);
+      //text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $midnight-green;
+      outline-offset: 2px;
+    }
+  }
+
   .navbar {
     font-family: "proxima-nova", sans-serif;
 
+    // Apply the PEDSpace header color to utility controls, including
+    // the mobile ellipsis and profile dropdown triggers.
     ::ng-deep .nav-link,
-    ::ng-deep button.btn:not(.btn-primary):not(.btn-secondary):not(.btn-danger):not(.btn-success):not(.btn-warning) {
-      color: $midnight-green;
+    ::ng-deep .dropdown-toggle,
+    ::ng-deep .navbar-nav .btn,
+    ::ng-deep button.btn {
+      color: $midnight-green !important;
       font-family: "proxima-nova", sans-serif;
     }
-  }
 
-  .home-link {
-    color: $midnight-green;
-    font-family: "proxima-nova", sans-serif;
-    white-space: nowrap;
-
-    &:hover, &:focus {
-      color: var(--ds-header-icon-color-hover);
-      text-decoration: none;
+    ::ng-deep .nav-link:hover,
+    ::ng-deep .nav-link:focus,
+    ::ng-deep .dropdown-toggle:hover,
+    ::ng-deep .dropdown-toggle:focus {
+      color: var(--ds-header-icon-color-hover, #{$midnight-green}) !important;
     }
   }
 
-  .navbar-toggler {
-    border: none;
-    color: var(--ds-header-icon-color);
+  @media screen and (max-width: 767.98px) {
+    .pedspace-home-link {
+      font-size: 0.875rem;
+      padding: 0.25rem;
+      gap: 0.25rem;
+    }
+  }
 
-    &:hover, &:focus {
-      color: var(--ds-header-icon-color-hover);
+  // Preserve access to the home link and utility icons on very narrow screens.
+  @media screen and (max-width: 480px) {
+    .brand-divider {
+      margin: 0 0.3rem;
     }
 
-    .toggler-icon {
-      width: 1.5em;
-      height: 1.5em;
-      line-height: 1.5;
+    .pedspace-home-link .pedspace-wordmark {
+      display: none;
     }
   }
 }
-
