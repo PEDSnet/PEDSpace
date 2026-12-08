@@ -63,60 +63,38 @@ export class TypeBadgeComponent extends BaseComponent implements OnInit {
     return this.typeMessage;
   }
 
-  getTypeClass(): string {
+    getTypeClass(): string {
     const objectType = this.object?.firstMetadataValue('dspace.entity.type');
-    let baseClass = '';
-    let specificClass = '';
-    const interactiveClass = this.interactive ? '' : 'non-interactive';
 
-    switch (this.typeMessage) {
-      case 'community.listelement.badge':
+      if (this.typeMessage === 'community.listelement.badge') {
+      this.interactive = false;   // keeps it a <span>, not a link
+      return 'badge-community';
+    }
+
+    // Collections: single style, interactive only if the entity type is known
+    if (this.typeMessage === 'collection.listelement.badge') {
+      if (!objectType) {
         this.interactive = false;
-        return `badge-community ${interactiveClass}`;
-      case 'collection.listelement.badge':
-        if (!objectType) {
-          this.interactive = false;
-        }
-        baseClass = 'badge-collection';
-        break;
-      default:
-        baseClass = 'badge-item';
+      }
+      return this.interactive ? 'badge-collection' : 'badge-collection non-interactive';
     }
 
-    switch (objectType) {
-      case 'ConceptSet':
-        specificClass = 'badge-conceptset';
-        break;
-      case 'DQCheck':
-        specificClass = 'badge-dqcheck';
-        break;
-      case 'Documentation':
-        specificClass = 'badge-documentation';
-        break;
-      case 'Study':
-        specificClass = 'badge-study';
-        break;
-      case 'Phenotype':
-        specificClass = 'badge-phenotype';
-        break;
-      case 'Person':
-        specificClass = 'badge-person';
-        break;
-      case 'OrgUnit':
-        specificClass = 'badge-orgunit';
-        break;
-      case 'DQResult':
-        specificClass = 'badge-dqresult';
-        break;
-      case 'Code':
-        specificClass = 'badge-code';
-        break;
-      case 'Publication':
-        specificClass = 'badge-publication';
-        break;
-    }
+    // Items: color by entity type
+    const interactiveClass = this.interactive ? '' : 'non-interactive';
+    const typeClasses: Record<string, string> = {
+      ConceptSet: 'badge-conceptset',
+      DQCheck: 'badge-dqcheck',
+      Documentation: 'badge-documentation',
+      Study: 'badge-study',
+      Phenotype: 'badge-phenotype',
+      Person: 'badge-person',
+      OrgUnit: 'badge-orgunit',
+      DQResult: 'badge-dqresult',
+      Code: 'badge-code',
+      Publication: 'badge-publication',
+    };
 
-    return `${baseClass} ${specificClass} ${interactiveClass}`.trim();
+    return `badge-item ${typeClasses[objectType ?? ''] ?? ''} ${interactiveClass}`.trim();
   }
 
   shouldBeClickable(): boolean {

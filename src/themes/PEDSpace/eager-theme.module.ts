@@ -50,6 +50,8 @@ import { ProjectSearchResultListElementComponent } from './app/entity-groups/res
 import { OrgUnitListElementComponent } from './app/entity-groups/research-entities/item-list-elements/org-unit/org-unit-list-element.component';
 import { PersonListElementComponent } from './app/entity-groups/research-entities/item-list-elements/person/person-list-element.component';
 import { ProjectListElementComponent } from './app/entity-groups/research-entities/item-list-elements/project/project-list-element.component';
+import { CollectionSearchResultListElementComponent } from './app/shared/object-list/search-result-list-element/collection-search-result/collection-search-result-list-element.component';
+import { CommunitySearchResultListElementComponent } from './app/shared/object-list/search-result-list-element/community-search-result/community-search-result-list-element.component';
 
 /**
  * Add components that use a custom decorator to ENTRY_COMPONENTS as well as DECLARATIONS.
@@ -78,6 +80,8 @@ const ENTRY_COMPONENTS = [
   StartsWithTextComponent,
   PublicationSidebarSearchListElementComponent,
   ItemSearchResultListElementComponent,
+  CollectionSearchResultListElementComponent,
+  CommunitySearchResultListElementComponent,
   TopLevelCommunityListComponent,
   BrowseEntryListElementComponent,
   BrowseSubdomainsComponent,

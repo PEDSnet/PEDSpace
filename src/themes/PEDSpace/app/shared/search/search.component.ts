@@ -8,9 +8,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   OnInit,
+  inject,
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-
 import { pushInOut } from '../../../../../app/shared/animations/push';
 import { SearchComponent as BaseComponent } from '../../../../../app/shared/search/search.component';
 import { SearchLabelsComponent } from '../../../../../app/shared/search/search-labels/search-labels.component';
@@ -19,6 +19,9 @@ import { ThemedSearchSidebarComponent } from '../../../../../app/shared/search/s
 import { ThemedSearchFormComponent } from '../../../../../app/shared/search-form/themed-search-form.component';
 import { PageWithSidebarComponent } from '../../../../../app/shared/sidebar/page-with-sidebar.component';
 import { ViewModeSwitchComponent } from '../../../../../app/shared/view-mode-switch/view-mode-switch.component';
+import { ActivatedRoute } from '@angular/router';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'ds-themed-search',
@@ -43,10 +46,21 @@ import { ViewModeSwitchComponent } from '../../../../../app/shared/view-mode-swi
   ],
 })
 export class SearchComponent extends BaseComponent implements OnInit {
+
+  private readonly curatedRoute = inject(ActivatedRoute);
+
+  readonly isCurated$: Observable<boolean> =
+    this.curatedRoute.queryParamMap.pipe(
+      map((params) =>
+        (params.get('configuration') ?? '').startsWith('curated')
+      )
+    );
+
   ngOnInit(): void {
     super.ngOnInit();
     this.applyDefaultGridView();
   }
+
 
   protected applyDefaultGridView(): void {
     if (!isPlatformBrowser(this.platformId)) {
@@ -57,7 +71,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
     const isPublicComcolRoute = url.includes('/communities/') || url.includes('/collections/');
     if (!isPublicComcolRoute || this.selectable || this.fixedFilterQuery) {
       return;
-    }
+    } 
 
     let leaf = this.router.routerState?.snapshot?.root;
     while (leaf?.firstChild) {

@@ -1,8 +1,18 @@
 @import 'src/themes/PEDSpace/styles/theme.scss';
 @import 'src/themes/PEDSpace/styles/_theme_sass_variable_overrides.scss';
 
+// Make each host behave as a block so sizing is consistent across item/collection/community
+:host {
+  display: block;
+}
+
 // Main container styling
 .row {
+  box-sizing: border-box;
+  margin-left: 0;
+  margin-right: 0;
+  max-width: 100%;
+
   padding: 0.9rem 1rem;
   margin-bottom: 1rem;
   background: #fff;

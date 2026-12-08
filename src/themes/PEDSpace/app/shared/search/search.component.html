@@ -16,7 +16,8 @@
     </div>
 </ng-template>
 
-<div class="pedspace-search-strip pedspace-search-strip-global" *ngIf="searchEnabled">
+<div class="pedspace-search-strip pedspace-search-strip-global"
+     *ngIf="searchEnabled && !(currentConfiguration$ | async)?.startsWith('curated')">
     <div class="container">
         <div class="row">
             <div class="col-12">
