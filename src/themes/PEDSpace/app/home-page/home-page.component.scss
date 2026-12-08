@@ -95,8 +95,14 @@
   margin: 1.75rem 0;
 }
 
-// Curated content section
-.curated-banner { margin: 2rem auto; }
+// ========================================
+// Curated Collections
+// ========================================
+
+.curated-banner {
+  margin: 2rem auto;
+}
+
 .curated-heading {
   font-size: 1.75rem !important;
   color: $midnight-green;
@@ -104,44 +110,135 @@
   text-align: center;
 }
 
+// Three-column grid
 .curated-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
+// Individual collection card
 .curated-tile {
   position: relative;
+  display: block;
   aspect-ratio: 1 / 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.5rem;
   border-radius: 18px;
-  background: var(--ped-midnight, #0D4254);
-  color: #fff;
-  text-decoration: none;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  color: #333;
+  background-color: $alice-blue;
 
-  &:nth-child(2) { background: var(--ped-cambridge, #8BBBB2); }
-  &:nth-child(3) { background: var(--ped-plum, #83225b); }
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 
-  &:hover, &:focus-visible {
+  &:hover,
+  &:focus-visible {
     transform: translateY(-4px);
     box-shadow: 0 8px 20px rgba(13, 66, 84, 0.3);
-    color: #fff;
     text-decoration: none;
+    color: #333;
   }
-  &:focus-visible { outline: 3px solid var(--ped-cambridge, #8BBBB2); outline-offset: 3px; }
+
+  &:focus-visible {
+    outline: 3px solid $cambridge-blue;
+    outline-offset: 3px;
+  }
 }
 
-.curated-icon { position: absolute; top: 1.25rem; right: 1.25rem; font-size: 1.75rem; opacity: 0.85; }
-.curated-label { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
-.curated-sub { margin-top: 0.4rem; font-size: 0.95rem; opacity: 0.9; }
+// Background photograph
+.curated-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.3s ease;
+}
+
+// Subtle image zoom on hover
+.curated-tile:hover .curated-image {
+  transform: scale(1.04);
+}
+
+// Translucent text overlay
+.curated-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 15%;
+
+  padding: 1.25rem;
+
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+
+  border-radius: 0 22px 22px 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+// Collection title
+.curated-label {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #333;
+}
+
+// Collection description
+.curated-sub {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #444;
+}
+
+// ========================================
+// Responsive Layout
+// ========================================
+
+@media (max-width: 991px) {
+  .curated-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 767px) {
-  .curated-grid { grid-template-columns: 1fr; }
-  .curated-tile { aspect-ratio: auto; min-height: 150px; }
+  .curated-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .curated-tile {
+    aspect-ratio: auto;
+    min-height: 300px;
+  }
+
+  .curated-overlay {
+    right: 10%;
+    padding: 1.25rem;
+  }
 }
+
+// Accessibility: reduced motion
+@media (prefers-reduced-motion: reduce) {
+  .curated-tile,
+  .curated-image {
+    transition: none;
+  }
+
+  .curated-tile:hover,
+  .curated-tile:hover .curated-image {
+    transform: none;
+  }
+}
+
+
 @media (prefers-reduced-motion: reduce) { .curated-tile { transition: none; } }

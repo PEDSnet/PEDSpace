@@ -55,31 +55,63 @@
   </div>
 
   <hr class="pink-separator">
+
   <ds-community-list-page></ds-community-list-page>
 
   <hr class="pink-separator">
+
+  <!-- Curated Collections -->
   <section class="curated-banner" aria-labelledby="curated-title">
     <h2 id="curated-title" class="curated-heading">Curated Collections</h2>
     <div class="curated-grid">
-      <a class="curated-tile" [routerLink]="['/search']" [queryParams]="{ configuration: 'curatedStart' }">
-        <i class="fas fa-rocket curated-icon" aria-hidden="true"></i>
-        <span class="curated-label">Get Started with PEDSpace</span>
-        <span class="curated-sub">Guides and documentation for new users</span>
+      <!-- Get Started with PEDSpace -->
+      <a class="curated-tile"
+        [routerLink]="['/search']"
+        [queryParams]="{ configuration: 'curatedStart' }">
+
+        <img
+          src="assets/PEDSpace/images/stock_images/three_kids_chillin.jpg"
+          alt=""
+          class="curated-image">
+
+        <div class="curated-overlay">
+          <span class="curated-label">Get Started with PEDSpace</span>
+          <span class="curated-sub">Guides and documentation for new PEDSpace users.</span>
+        </div>
       </a>
-      <a class="curated-tile" [routerLink]="['/search']" [queryParams]="{ configuration: 'curatedPEDSnet' }">
-        <i class="fas fa-network-wired curated-icon" aria-hidden="true"></i>
-        <span class="curated-label">Get to know PEDSnet</span>
-        <span class="curated-sub">Sites, infrastructure and network resources</span>
+
+      <!-- Get to Know PEDSnet -->
+      <a class="curated-tile"
+        [routerLink]="['/search']"
+        [queryParams]="{ configuration: 'curatedPEDSnet' }">
+        <img
+          src="assets/PEDSpace/images/stock_images/kid_with_toy_car.jpg"
+          alt=""
+          class="curated-image">
+        <div class="curated-overlay">
+          <span class="curated-label">Get to Know PEDSnet</span>
+          <span class="curated-sub">Sites, infrastructure and network resources for collaborators.</span>
+        </div>
       </a>
-      <a class="curated-tile" [routerLink]="['/search']" [queryParams]="{ configuration: 'curatedAnalyst' }">
-        <i class="fas fa-chart-line curated-icon" aria-hidden="true"></i>
-        <span class="curated-label">Resources for Analysts</span>
-        <span class="curated-sub">Data quality, architecture and code</span>
+
+      <!-- Resources for Analysts -->
+      <a class="curated-tile"
+        [routerLink]="['/search']"
+        [queryParams]="{ configuration: 'curatedAnalyst' }">
+        <img
+          src="assets/PEDSpace/images/stock_images/kid_with_necklace.jpg"
+          alt=""
+          class="curated-image">
+        <div class="curated-overlay">
+          <span class="curated-label">Resources for Analysts</span>
+          <span class="curated-sub">Data quality, data models, cohort definitions, and code.</span>
+        </div>
       </a>
     </div>
   </section>
 
   <hr class="pink-separator">
+
   <ds-recent-item-list *ngIf="recentSubmissionspageSize>0"></ds-recent-item-list>
 
 </ng-template>
