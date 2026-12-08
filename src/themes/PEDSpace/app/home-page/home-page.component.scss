@@ -1,8 +1,29 @@
 @import 'src/themes/PEDSpace/styles/_theme_sass_variable_overrides.scss';
 
+// Homepage Introduction
+.home-introduction {
+  padding-top: 1rem;
+  padding-bottom: 0.5rem;
+
+  .intro-section {
+    font-size: 1.05rem;
+    line-height: 1.75;
+
+    .lead {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #2c3e50;
+      margin-bottom: 1rem;
+      line-height: 1.7;
+      padding-left: 1rem;
+      // border-left: 4px solid $cambridge-blue;
+    }
+  }
+}
+
 // Breathing room between the title banner and search content
 .home-content-container {
-  padding-top: 2rem;
+  padding-top: 1rem;
 }
 
 // Action buttons row beneath search bar
