@@ -483,3 +483,80 @@ ds-listable-object-component-loader ds-item-search-result-list-element > div {
 
 
 @import './submission-form';
+
+/* ==========================================================
+   PEDSpace Login Button Styling
+   ========================================================== */
+
+/* Login form submit button */
+ds-log-in-password .form-login .btn-primary,
+ds-log-in-password .form-login .btn-primary:disabled {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  background-color: #0D4254;
+  border-color: #0D4254;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Enabled login button */
+ds-log-in-password .form-login .btn-primary:not(:disabled) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  background-color: #0D4254;
+  border-color: #0D4254;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Hover and keyboard focus */
+ds-log-in-password .form-login .btn-primary:not(:disabled):hover,
+ds-log-in-password .form-login .btn-primary:not(:disabled):focus-visible {
+  background-color: #0e323f;
+  border-color: #0e323f;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+
+/* Preserve disabled appearance */
+// ds-log-in-password .form-login .btn-primary:disabled {
+//  cursor: not-allowed;
+//}
+
+/* ==========================================================
+   PEDSpace Logout and OIDC Button Fix
+   ========================================================== */
+
+/* Logout button */
+ds-log-out .btn-primary {
+  background-color: #0D4254;
+  border-color: #0D4254;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Logout hover */
+ds-log-out .btn-primary:hover,
+ds-log-out .btn-primary:focus-visible {
+  background-color: #0e323f;
+  border-color: #0e323f;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+
+/* OIDC login button */
+ds-log-in-container .btn-primary {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  background-color: #0D4254;
+  border-color: #0D4254;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* OIDC hover */
+ds-log-in-container .btn-primary:not(:disabled):hover,
+ds-log-in-container .btn-primary:not(:disabled):focus-visible {
+  background-color: #0e323f;
+  border-color: #0e323f;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
